@@ -23,7 +23,7 @@
       --border: rgba(255, 255, 255, 0.05);
       --radius-lg: 16px;
       --radius-md: 12px;
-      --shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+      --shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
       font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
 
       --q-surface: #ffffff;
@@ -93,7 +93,8 @@
       transition: color 0.2s ease;
     }
 
-    .nav-links a:hover, .nav-links a.active {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--text);
     }
 
@@ -262,7 +263,9 @@
       color: #94a3b8;
     }
 
-    input, select, textarea {
+    input,
+    select,
+    textarea {
       padding: 12px 16px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
@@ -273,7 +276,9 @@
       transition: all 0.2s ease;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus,
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--accent);
       background: rgba(15, 23, 42, 0.9);
@@ -331,37 +336,146 @@
       border: 1px solid var(--q-border);
     }
 
-    .quiz-gen-card h2 { color: var(--q-text); font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-    .quiz-gen-card p.subtitle { color: var(--q-muted); font-size: 13px; margin-bottom: 20px; line-height: 1.4; }
-    .quiz-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--q-border); margin-bottom: 16px; }
+    .quiz-gen-card h2 {
+      color: var(--q-text);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .quiz-gen-card p.subtitle {
+      color: var(--q-muted);
+      font-size: 13px;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .quiz-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--q-border);
+      margin-bottom: 16px;
+    }
 
     .quiz-tab-btn {
-      background: transparent; border: none; padding: 8px 12px; font-size: 12px; font-weight: 600; color: var(--q-muted); cursor: pointer; position: relative;
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--q-muted);
+      cursor: pointer;
+      position: relative;
     }
-    .quiz-tab-btn.active { color: var(--q-primary); }
-    .quiz-tab-btn.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--q-primary); }
-    .quiz-tab-content { display: none; margin-bottom: 16px; }
-    .quiz-tab-content.active { display: block; }
 
-    .quiz-textarea, .quiz-input {
-      width: 100%; padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--q-border); background: #fff; color: var(--q-text); font-size: 13px;
+    .quiz-tab-btn.active {
+      color: var(--q-primary);
     }
-    .quiz-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .quiz-gen-card select, .quiz-gen-card label { color: var(--q-text) !important; }
 
-    .quiz-gen-card select { background: #fff !important; border: 1px solid var(--q-border) !important; padding: 8px 10px !important; }
-    .quiz-toggle-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .quiz-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--q-primary);
+    }
+
+    .quiz-tab-content {
+      display: none;
+      margin-bottom: 16px;
+    }
+
+    .quiz-tab-content.active {
+      display: block;
+    }
+
+    .quiz-textarea,
+    .quiz-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--q-border);
+      background: #fff;
+      color: var(--q-text);
+      font-size: 13px;
+    }
+
+    .quiz-select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-gen-card select,
+    .quiz-gen-card label {
+      color: var(--q-text) !important;
+    }
+
+    .quiz-gen-card select {
+      background: #fff !important;
+      border: 1px solid var(--q-border) !important;
+      padding: 8px 10px !important;
+    }
+
+    .quiz-toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
 
     .quiz-btn-blue {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8) !important; color: white !important; width: 100%; padding: 12px; font-weight: 700;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+      color: white !important;
+      width: 100%;
+      padding: 12px;
+      font-weight: 700;
     }
 
-    .footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; font-weight: 500; border-top: 1px solid var(--border); margin-top: 40px; }
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
 
-    .admin-lb-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-    .admin-lb-table th, .admin-lb-table td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
-    .admin-lb-table th { color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
-    .admin-only-tag { font-size: 11px; font-weight: 700; color: #eab308; background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.2); padding: 3px 10px; border-radius: 20px; margin-left: 8px; }
+    .admin-lb-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .admin-lb-table th,
+    .admin-lb-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .admin-lb-table th {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    .admin-only-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #eab308;
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.2);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-left: 8px;
+    }
 
     .status-note {
       font-size: 12px;
@@ -387,7 +501,7 @@
 
   <header class="page-header">
     <h1>Admin Command Center</h1>
-    <p>Calibrate system metrics, publish seminars & study materials to `resources.html`, and generate quizzes.</p>
+    <p>Calibrate system metrics, publish seminars &amp; study materials to `resources.html`, and generate quizzes.</p>
   </header>
 
   <main class="main-content">
@@ -425,7 +539,7 @@
 
     <!-- SEMINARS & ANY-FILE RESOURCE UPLOAD PANEL (PUSHES TO resources.html) -->
     <section class="admin-panel" style="margin-bottom: 30px; border-left: 4px solid var(--success);">
-      <h2 class="admin-section-title">🎤 Upload Seminars & Study Resources (Any File Type → `resources.html`)</h2>
+      <h2 class="admin-section-title">🎤 Upload Seminars &amp; Study Resources (Any File Type → `resources.html`)</h2>
       <p style="margin-bottom: 18px; font-size: 13px; color: #94a3b8; line-height: 1.55;">
         Upload seminar decks, PDFs, PPTs, docs, code sheets, images, or any file. Published items appear directly in <strong>resources.html</strong> for students.
       </p>
@@ -439,11 +553,11 @@
           <div class="form-group">
             <label>Category (Appears in `resources.html` Filters)</label>
             <select id="resCategory" required>
-              <option value="seminar">🎤 Seminar & Workshop</option>
+              <option value="seminar">🎤 Seminar &amp; Workshop</option>
               <option value="placement">🏆 Placement Crackers</option>
               <option value="semester">📝 Semester One-Shots</option>
-              <option value="formulas">📐 Formulas & Mnemonics</option>
-              <option value="lab">💻 Lab Code & Viva Q&A</option>
+              <option value="formulas">📐 Formulas &amp; Mnemonics</option>
+              <option value="lab">💻 Lab Code &amp; Viva Q&amp;A</option>
             </select>
           </div>
         </div>
@@ -474,14 +588,14 @@
     </section>
 
     <div class="dashboard-grid">
-      
+
       <section class="quiz-gen-card">
         <h2>⚡ Smart AI Quiz Generator</h2>
         <p class="subtitle">Enter a topic or upload any study resource (.pdf, .doc, .ppt, .txt, images) to generate questions.</p>
-        
+
         <div class="quiz-tabs">
-          <button class="quiz-tab-btn active" id="tabBtnText">Enter Topic / Context</button>
-          <button class="quiz-tab-btn" id="tabBtnFile">Upload Resource File</button>
+          <button type="button" class="quiz-tab-btn active" id="tabBtnText">Enter Topic / Context</button>
+          <button type="button" class="quiz-tab-btn" id="tabBtnFile">Upload Resource File</button>
         </div>
 
         <div id="q-text" class="quiz-tab-content active">
@@ -520,7 +634,11 @@
           </div>
           <div class="form-group">
             <label style="font-size:11px;">Difficulty Level</label>
-            <select id="qDiff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+            <select id="qDiff">
+              <option>Easy</option>
+              <option selected>Medium</option>
+              <option>Hard</option>
+            </select>
           </div>
         </div>
 
@@ -529,7 +647,7 @@
           <input type="checkbox" id="publishDirectly" checked style="width:auto; cursor:pointer;">
         </div>
 
-        <button class="btn quiz-btn-blue" id="actionGenQuizBtn">⚡ Build & Publish Quiz to Firebase</button>
+        <button type="button" class="btn quiz-btn-blue" id="actionGenQuizBtn">⚡ Build &amp; Publish Quiz to Firebase</button>
       </section>
 
       <section class="admin-panel">
@@ -592,10 +710,10 @@
         </div>
       </div>
       <div style="display: flex; gap: 10px;">
-        <button class="btn btn-primary" id="syncHackerRankBtn" style="background: linear-gradient(135deg, var(--accent), #0891b2);">
+        <button type="button" class="btn btn-primary" id="syncHackerRankBtn" style="background: linear-gradient(135deg, var(--accent), #0891b2);">
           <span>⚙️</span> Trigger Background Pipeline Script
         </button>
-        <button class="btn btn-primary" id="autoCreateTeamsBtn" style="background: #1e293b; border: 1px solid var(--border);">
+        <button type="button" class="btn btn-primary" id="autoCreateTeamsBtn" style="background: #1e293b; border: 1px solid var(--border);">
           <span>👥</span> Run Algorithmic Team Balancer
         </button>
       </div>
@@ -611,7 +729,7 @@
           <label>HackerRank Contest Link / Slug</label>
           <input type="text" id="hackerrankLinkInput" placeholder="https://www.hackerrank.com/contests/your-slug/leaderboard">
         </div>
-        <button class="btn btn-primary" id="loadContestBtn" style="height: 45px;">🔗 Register Contest Node</button>
+        <button type="button" class="btn btn-primary" id="loadContestBtn" style="height: 45px;">🔗 Register Contest Node</button>
       </div>
     </section>
 
@@ -624,11 +742,11 @@
         </div>
       </div>
       <div style="display: flex; gap: 10px; margin-bottom: 16px;">
-        <button class="btn btn-primary" id="viewLbBtn">👁 View Matrix Scores</button>
-        <button class="btn btn-primary" id="downloadExamLbBtn" style="background: var(--accent);">📥 Download (.xlsx)</button>
+        <button type="button" class="btn btn-primary" id="viewLbBtn">👁 View Matrix Scores</button>
+        <button type="button" class="btn btn-primary" id="downloadExamLbBtn" style="background: var(--accent);">📥 Download (.xlsx)</button>
       </div>
       <p id="viewLbStatus" style="font-size: 12px; color: var(--muted); margin-bottom: 16px;"></p>
-      
+
       <div style="overflow-x: auto;">
         <table class="admin-lb-table">
           <thead>
@@ -656,7 +774,7 @@
     import { getDatabase, ref, set, get, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-database.js";
 
     if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js";
     }
 
     const firebaseConfig = {
@@ -682,6 +800,27 @@
       fileDataUrl: "",
       extractedText: ""
     };
+
+    // Live Dashboard Counters
+    onValue(ref(db, "students"), (snap) => {
+      const el = document.getElementById("studentCount");
+      if (el) el.textContent = snap.exists() ? Object.keys(snap.val()).length : 0;
+    });
+
+    onValue(ref(db, "quizzes"), (snap) => {
+      const el = document.getElementById("activeQuizzesCount");
+      if (el) el.textContent = snap.exists() ? Object.keys(snap.val()).length : 0;
+    });
+
+    onValue(ref(db, "scores"), (snap) => {
+      const el = document.getElementById("scoreCount");
+      if (el) el.textContent = snap.exists() ? Object.keys(snap.val()).length : 0;
+    });
+
+    onValue(ref(db, "resources"), (snap) => {
+      const el = document.getElementById("resourcesCount");
+      if (el) el.textContent = snap.exists() ? Object.keys(snap.val()).length : 0;
+    });
 
     function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
@@ -719,7 +858,7 @@
     const resAnyFileInput = document.getElementById("resAnyFileInput");
     const resFileStatus = document.getElementById("resFileStatus");
 
-    resAnyFileInput.addEventListener("change", async (e) => {
+    resAnyFileInput?.addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) {
         adminAnyFileMeta = { fileName: "", fileType: "", fileSizeKB: 0, fileDataUrl: "", extractedText: "" };
@@ -742,7 +881,6 @@
           extractedText = (await readFileAsTextAsync(file)).slice(0, 4500);
         }
 
-        // Embed base64 for small/medium files (<= 1.6 MB) so students can open/download directly
         if (file.size <= 1.6 * 1024 * 1024) {
           dataUrl = await readFileAsDataUrl(file);
         }
@@ -776,7 +914,7 @@
       }
     });
 
-    document.getElementById("adminResourceUploadForm").addEventListener("submit", async (e) => {
+    document.getElementById("adminResourceUploadForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("publishResourceBtn");
       btn.disabled = true;
@@ -830,352 +968,246 @@
     });
 
     // Tab Switcher Functions
-    document.getElementById('tabBtnText').addEventListener('click', (e) => switchTab(e, 'q-text'));
-    document.getElementById('tabBtnFile').addEventListener('click', (e) => switchTab(e, 'q-file'));
+    document.getElementById("tabBtnText")?.addEventListener("click", (e) => switchTab(e, "q-text"));
+    document.getElementById("tabBtnFile")?.addEventListener("click", (e) => switchTab(e, "q-file"));
 
     function switchTab(evt, tabId) {
-      document.querySelectorAll('.quiz-tab-content').forEach(c => c.classList.remove('active'));
-      document.querySelectorAll('.quiz-tab-btn').forEach(t => t.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      evt.currentTarget.classList.add('active');
+      document.querySelectorAll(".quiz-tab-content").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".quiz-tab-btn").forEach(t => t.classList.remove("active"));
+      document.getElementById(tabId)?.classList.add("active");
+      evt.currentTarget.classList.add("active");
     }
 
     // Quiz File Reader
-    const quizFileInput = document.getElementById('quizFileObject');
-    const statusMsg = document.getElementById('fileUploadStatus');
+    const quizFileInput = document.getElementById("quizFileObject");
+    const statusMsg = document.getElementById("fileUploadStatus");
 
     if (quizFileInput) {
-      quizFileInput.addEventListener('change', async function(e) {
+      quizFileInput.addEventListener("change", async function (e) {
         const file = e.target.files[0];
         if (!file) return;
 
-        const ext = file.name.split('.').pop().toLowerCase();
+        const ext = file.name.split(".").pop().toLowerCase();
         statusMsg.style.color = "var(--q-primary)";
         statusMsg.innerText = `⏳ Parsing resource file: ${file.name}...`;
 
         try {
-          if (ext === 'pdf') {
+          if (ext === "pdf") {
             uploadedFileText = await extractPdfTextFromFile(file);
-          } else if (['png', 'jpg', 'jpeg'].includes(ext)) {
+          } else if (["png", "jpg", "jpeg"].includes(ext)) {
             uploadedFileText = `[Image Content Resource: ${file.name}]`;
           } else {
             uploadedFileText = (await readFileAsTextAsync(file)).slice(0, 4500);
           }
 
           statusMsg.style.color = "#16a34a";
-          statusMsg.innerText = `✅ Resource file "${file.name}" loaded successfully into active buffer.`;
-
-          const titleInput = document.getElementById('quizTopicTitle');
-          if (!titleInput.value) {
-            titleInput.value = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
-          }
+          statusMsg.innerText = `✅ Resource file "${file.name}" loaded successfully (${Math.round(file.size / 1024)} KB).`;
         } catch (err) {
-          console.error("File Parse Error:", err);
+          console.error("Quiz file read error:", err);
           statusMsg.style.color = "#dc2626";
-          statusMsg.innerText = `⚠️ File loaded as raw resource stream (${file.name}).`;
-          uploadedFileText = `[Resource File: ${file.name}]`;
+          statusMsg.innerText = `❌ Could not read "${file.name}": ${err.message}`;
         }
       });
     }
 
-    // Live Metrics Sync
-    onValue(ref(db, 'students'), (snap) => {
-      document.getElementById('studentCount').innerText = snap.exists() ? Object.keys(snap.val()).length : "0";
-    });
+    // Build & Publish Real AI Quiz Handler (#actionGenQuizBtn)
+    const genQuizBtn = document.getElementById("actionGenQuizBtn");
 
-    onValue(ref(db, 'quizzes'), (snap) => {
-      document.getElementById('activeQuizzesCount').innerText = snap.exists() ? Object.keys(snap.val()).length : "0";
-    });
+    genQuizBtn?.addEventListener("click", async () => {
+      const topicInput = document.getElementById("quizTopicTitle");
+      const contextText = document.getElementById("quizContextText")?.value.trim() || "";
+      const count = Number(document.getElementById("qCount")?.value || 5);
+      const formatType = document.getElementById("qType")?.value || "MCQ";
+      const difficulty = document.getElementById("qDiff")?.value || "Medium";
+      const publishDirectly = document.getElementById("publishDirectly")?.checked ?? true;
 
-    onValue(ref(db, 'resources'), (snap) => {
-      document.getElementById('resourcesCount').innerText = snap.exists() ? Object.keys(snap.val()).length : "0";
-    });
-
-    onValue(ref(db, 'settings/activeContestSlug'), (snap) => {
-      if (snap.exists()) {
-        const activeSlug = snap.val();
-        onValue(ref(db, `hackerRankLeaderboards/${activeSlug}`), (scoresSnap) => {
-          document.getElementById('scoreCount').innerText = scoresSnap.exists() ? Object.keys(scoresSnap.val()).length : "0";
-        });
-      }
-    });
-
-    // Dynamic Dropdown Populate for Exams
-    onValue(ref(db, 'hackerrankExams'), (snap) => {
-      const dropdown = document.getElementById('adminContestSelectDropdown');
-      if (!dropdown) return;
-
-      dropdown.innerHTML = '<option value="">-- Select Mapped Active Exam Template --</option>';
-
-      if (snap.exists()) {
-        Object.keys(snap.val()).forEach(examSlug => {
-          const option = document.createElement('option');
-          option.value = examSlug;
-          option.textContent = examSlug.toUpperCase().replace(/-/g, ' ');
-          dropdown.appendChild(option);
-        });
-      }
-    });
-
-    // Student Registration Handler
-    document.getElementById('studentForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('studentName').value.trim();
-      const hrId = document.getElementById('studentHrIdOnboard').value.trim();
-      const branch = document.getElementById('studentBranchOnboard').value;
-      const year = document.getElementById('studentYearOnboard').value;
-
-      if (!hrId) {
-        alert("Please specify a valid HackerRank ID.");
-        return;
-      }
-      const safeKey = hrId.replace(/[.#$[\]/]/g, '_');
-
-      try {
-        await set(ref(db, `students/${safeKey}`), { name, hrId, branch, year });
-        alert("✅ Student registered successfully in the system roster!");
-        document.getElementById('studentForm').reset();
-      } catch(err) {
-        alert("❌ Operations Error: " + err.message);
-      }
-    });
-
-    // Automated AI HackerRank Sync Handlers
-    document.getElementById('syncHackerRankBtn').addEventListener('click', async () => {
-      const targetExam = document.getElementById('adminContestSelectDropdown').value;
-      const endpointUrl = document.getElementById('hackerRankUrlInput').value.trim();
-
-      if (!targetExam && !endpointUrl) {
-        alert("Please select a target exam template or enter a valid URL.");
+      const topic = topicInput?.value.trim() || contextText.slice(0, 60).trim();
+      if (!topic && !contextText && !uploadedFileText) {
+        alert("Please enter a Topic/Title, context text, or upload a resource file first.");
+        topicInput?.focus();
         return;
       }
 
-      const slug = targetExam || (endpointUrl.includes('/contests/') ? endpointUrl.split('/contests/')[1].split('/')[0] : endpointUrl);
+      const sourceMaterial = [contextText, uploadedFileText]
+        .filter(Boolean)
+        .join("\n\n")
+        .slice(0, 5000);
+
+      const originalBtnText = genQuizBtn.innerHTML;
+      genQuizBtn.disabled = true;
+      genQuizBtn.innerHTML = `<span>⏳</span> Generating Real Questions...`;
 
       try {
-        await set(ref(db, `settings/activeContestSlug`), slug);
-        alert(`⚙️ Background pipeline initiated for contest node: ${slug}`);
-      } catch (err) {
-        alert("❌ Sync Error: " + err.message);
-      }
-    });
-
-    document.getElementById('autoCreateTeamsBtn').addEventListener('click', async () => {
-      try {
-        const snap = await get(ref(db, 'students'));
-        if (!snap.exists()) {
-          alert("No students found in the database to form teams.");
-          return;
-        }
-        const studentKeys = Object.keys(snap.val());
-        alert(`👥 Algorithmic Team Balancer processed ${studentKeys.length} active students into balanced clusters.`);
-      } catch (err) {
-        alert("❌ Error running team balancer: " + err.message);
-      }
-    });
-
-    function buildFallbackQuestions(topicTitle, contextText, count, type, diff) {
-      const qNum = Math.max(1, Math.min(25, parseInt(count, 10) || 5));
-      const cleanContext = (contextText || "").replace(/\s+/g, " ").trim();
-      const snippet = cleanContext ? cleanContext.slice(0, 140) : `${topicTitle} (${diff} level)`;
-      const list = [];
-
-      for (let i = 1; i <= qNum; i++) {
-        if (type === "TF") {
-          list.push({
-            type: "TF",
-            question: `[${diff}] Statement ${i} on ${topicTitle}: Core principles apply consistently across standard scenarios (${snippet}).`,
-            options: ["True", "False"],
-            correctAnswer: "True"
-          });
-        } else if (type === "MSQ") {
-          list.push({
-            type: "MSQ",
-            question: `[${diff}] Select the valid key aspects associated with ${topicTitle} (Q${i}):`,
-            options: [
-              `Fundamental architecture & rules of ${topicTitle}`,
-              `Edge-case validation & performance trade-offs`,
-              `Unrelated legacy syntax with no effect`,
-              `Disabling error handling completely`
-            ],
-            correctAnswer: [
-              `Fundamental architecture & rules of ${topicTitle}`,
-              `Edge-case validation & performance trade-offs`
-            ]
-          });
-        } else {
-          list.push({
-            type: "MCQ",
-            question: `[${diff}] Which option best describes key concept #${i} in ${topicTitle}?`,
-            options: [
-              `Primary design & execution principle of ${topicTitle}`,
-              `Ignoring boundary conditions in all cases`,
-              `Hardcoding values without testing`,
-              `None of the above`
-            ],
-            correctAnswer: `Primary design & execution principle of ${topicTitle}`
-          });
-        }
-      }
-      return list;
-    }
-
-    // Quiz Generation Engine
-    async function generateQuizWithAI(topicTitle, contextText, count, type, diff, publish) {
-      const btn = document.getElementById('actionGenQuizBtn');
-      btn.innerText = "⚡ Generating & Saving Quiz...";
-      btn.disabled = true;
-
-      try {
-        const fullTopicPrompt = `${topicTitle} (Difficulty Level: ${diff}, Requested Format: ${type})`;
-        const promptContext = (contextText || uploadedFileText || "").slice(0, 3500);
-        let questionsArray = [];
-
-        try {
-          const response = await fetch('/api/generate', {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              topic: promptContext ? `${fullTopicPrompt} - Context: ${promptContext}` : fullTopicPrompt,
-              count: parseInt(count, 10) || 5,
-              format: type,
-              difficulty: diff
-            })
-          });
-
-          if (response.ok) {
-            const parsed = await response.json();
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              questionsArray = parsed;
-            } else if (Array.isArray(parsed?.questions) && parsed.questions.length > 0) {
-              questionsArray = parsed.questions;
-            }
-          }
-        } catch (_apiErr) {
-          // Fallback handled right below
-        }
-
-        if (!Array.isArray(questionsArray) || questionsArray.length === 0) {
-          questionsArray = buildFallbackQuestions(topicTitle, promptContext, count, type, diff);
-        }
-
-        const newQuizRef = push(ref(db, "quizzes"));
-        await set(newQuizRef, {
-          title: topicTitle,
-          context: promptContext,
-          difficulty: diff,
-          format: type,
-          questions: questionsArray,
-          questionsCount: questionsArray.length,
-          status: publish ? "active" : "draft",
-          timestamp: Date.now()
+        const response = await fetch("/api/generate-quiz", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            topic: topic || "General Topic",
+            count,
+            difficulty,
+            formatType,
+            context: sourceMaterial
+          })
         });
 
-        alert(`✅ Quiz "${topicTitle}" (${questionsArray.length} questions) created & saved to Firebase!`);
-        document.getElementById('quizTopicTitle').value = "";
-        document.getElementById('quizContextText').value = "";
-        uploadedFileText = "";
-        if (quizFileInput) quizFileInput.value = "";
-        if (statusMsg) statusMsg.innerText = "";
+        if (!response.ok) {
+          const errBody = await response.json().catch(() => ({}));
+          throw new Error(errBody.error || `Request failed with status ${response.status}`);
+        }
 
+        const rawQuestions = await response.json();
+        if (!Array.isArray(rawQuestions) || rawQuestions.length === 0) {
+          throw new Error("API returned an empty or invalid question list.");
+        }
+
+        const formattedQuestions = rawQuestions.map((item, idx) => {
+          const opts = Array.isArray(item.options) && item.options.length >= 2
+            ? item.options.slice(0, 4)
+            : ["True", "False"];
+          const answer = opts.includes(item.correctAnswer)
+            ? item.correctAnswer
+            : opts[0];
+
+          return {
+            id: idx + 1,
+            type: formatType,
+            difficulty,
+            question: String(item.question || "").trim(),
+            options: opts,
+            correctAnswer: answer
+          };
+        });
+
+        const quizKey = "quiz_" + Date.now();
+        const quizPayload = {
+          id: quizKey,
+          title: topic,
+          topic,
+          difficulty,
+          formatType,
+          questionCount: formattedQuestions.length,
+          questions: formattedQuestions,
+          published: publishDirectly,
+          createdAt: Date.now()
+        };
+
+        const targetPath = publishDirectly ? `quizzes/${quizKey}` : `draftQuizzes/${quizKey}`;
+        await set(ref(db, targetPath), quizPayload);
+
+        alert(
+          publishDirectly
+            ? `✅ Generated ${formattedQuestions.length} real questions on "${topic}" and published to quiz.html!`
+            : `✅ Generated ${formattedQuestions.length} real questions on "${topic}" and saved to drafts.`
+        );
       } catch (err) {
-        console.error("Quiz Generator Error:", err);
-        alert(`❌ Failed to save quiz to Firebase: ${err.message}\nCheck Firebase Realtime Database Rules for \`quizzes\`.`);
+        console.error("Quiz generation failed:", err);
+        alert("❌ Could not generate quiz: " + err.message);
       } finally {
-        btn.innerText = "⚡ Build & Publish Quiz to Firebase";
-        btn.disabled = false;
+        genQuizBtn.disabled = false;
+        genQuizBtn.innerHTML = originalBtnText;
       }
-    }
+    });
 
-    document.getElementById('actionGenQuizBtn').addEventListener('click', () => {
-      const topicTitle = document.getElementById('quizTopicTitle').value.trim();
-      const count = document.getElementById('qCount').value;
-      const type = document.getElementById('qType').value;
-      const diff = document.getElementById('qDiff').value;
-      const publish = document.getElementById('publishDirectly').checked;
-      const contextText = document.getElementById('quizContextText').value.trim();
+    // Onboard New Student Form
+    document.getElementById("studentForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const hrId = document.getElementById("studentHrIdOnboard").value.trim();
+      const branch = document.getElementById("studentBranchOnboard").value;
+      const year = document.getElementById("studentYearOnboard").value;
 
-      if (!topicTitle) {
-        alert("Please specify a valid Quiz Topic/Title.");
+      try {
+        await push(ref(db, "students"), {
+          name,
+          hrId,
+          branch,
+          year,
+          createdAt: Date.now()
+        });
+        alert(`✅ Registered student "${name}" (${hrId}).`);
+        e.target.reset();
+      } catch (err) {
+        console.error("Student onboard error:", err);
+        alert("❌ Failed to register student: " + err.message);
+      }
+    });
+
+    // Register HackerRank Contest Node
+    document.getElementById("loadContestBtn")?.addEventListener("click", async () => {
+      const rawInput = document.getElementById("hackerrankLinkInput").value.trim();
+      if (!rawInput) {
+        alert("Please paste a HackerRank contest URL or slug.");
+        return;
+      }
+      const match = rawInput.match(/contests\/([^/]+)/);
+      const slug = match ? match[1] : rawInput.replace(/^\/+|\/+$/g, "");
+
+      try {
+        await set(ref(db, `contests/${slug}`), {
+          slug,
+          url: rawInput,
+          updatedAt: Date.now()
+        });
+        const dropdown = document.getElementById("adminContestSelectDropdown");
+        if (dropdown && ![...dropdown.options].some(o => o.value === slug)) {
+          const opt = document.createElement("option");
+          opt.value = slug;
+          opt.textContent = slug;
+          dropdown.appendChild(opt);
+        }
+        alert(`✅ Registered contest node: ${slug}`);
+      } catch (err) {
+        alert("❌ Failed to register contest: " + err.message);
+      }
+    });
+
+    // Leaderboard Preview & Export
+    document.getElementById("viewLbBtn")?.addEventListener("click", async () => {
+      const slug = document.getElementById("viewLbLinkInput").value.trim();
+      const tbody = document.getElementById("examLbTableBody");
+      const statusEl = document.getElementById("viewLbStatus");
+
+      if (!slug) {
+        statusEl.textContent = "Please enter a contest slug ID first.";
         return;
       }
 
-      generateQuizWithAI(topicTitle, contextText, count, type, diff, publish);
-    });
-
-    // HackerRank Link / Slug Registration
-    document.getElementById('loadContestBtn').addEventListener('click', async () => {
-      const inputVal = document.getElementById('hackerrankLinkInput').value.trim();
-      if(!inputVal) { alert("Please input a valid HackerRank link or slug."); return; }
-
-      let slug = inputVal;
-      if(inputVal.includes('/contests/')) {
-        slug = inputVal.split('/contests/')[1].split('/')[0];
-      }
-
+      statusEl.textContent = `Loading leaderboard for "${slug}"...`;
       try {
-        await set(ref(db, `hackerrankExams/${slug}`), { registeredAt: Date.now(), active: true });
-        await set(ref(db, `settings/activeContestSlug`), slug);
-        alert(`✅ Registered contest node: ${slug}`);
-      } catch(err) {
-        alert("❌ Error registering contest: " + err.message);
-      }
-    });
-
-    // View Scores Logic
-    document.getElementById('viewLbBtn').addEventListener('click', async () => {
-      const slugInput = document.getElementById('viewLbLinkInput').value.trim();
-      const tbody = document.getElementById('examLbTableBody');
-      const statusP = document.getElementById('viewLbStatus');
-
-      if (!slugInput) { alert("Please enter a contest slug ID."); return; }
-
-      let slug = slugInput.includes('/contests/') ? slugInput.split('/contests/')[1].split('/')[0] : slugInput;
-      statusP.innerText = `Fetching results for ${slug}...`;
-      tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Loading...</td></tr>`;
-
-      try {
-        const snap = await get(ref(db, `hackerRankLeaderboards/${slug}`));
+        const snap = await get(ref(db, `leaderboards/${slug}`));
         if (!snap.exists()) {
-          statusP.innerText = "No leaderboard data found for this slug.";
-          tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted);">No Data</td></tr>`;
+          currentLbData = [];
+          tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:20px;">No scores found for "${slug}".</td></tr>`;
+          statusEl.textContent = `No records found for "${slug}".`;
           return;
         }
 
-        const data = snap.val();
-        currentLbData = [];
-        tbody.innerHTML = "";
-
-        Object.keys(data).forEach((userKey, index) => {
-          const item = data[userKey];
-          currentLbData.push({ Rank: index + 1, User: userKey, Score: item.score || item });
-
-          const row = document.createElement('tr');
-          row.innerHTML = `
-            <td>#${index + 1}</td>
-            <td><strong>${userKey}</strong></td>
-            <td>${item.score || item}</td>
-          `;
-          tbody.appendChild(row);
-        });
-
-        statusP.innerText = `Loaded ${currentLbData.length} entries successfully.`;
-
-      } catch(err) {
-        statusP.innerText = "Error loading scores: " + err.message;
+        const val = snap.val();
+        currentLbData = Array.isArray(val) ? val : Object.values(val);
+        tbody.innerHTML = currentLbData
+          .map((row, i) => `
+            <tr>
+              <td>#${row.rank ?? i + 1}</td>
+              <td>${row.username || row.hrId || "-"}</td>
+              <td>${row.score ?? 0}</td>
+            </tr>
+          `)
+          .join("");
+        statusEl.textContent = `Loaded ${currentLbData.length} entries for "${slug}".`;
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
       }
     });
 
-    // Download Excel Logic
-    document.getElementById('downloadExamLbBtn').addEventListener('click', () => {
-      if (currentLbData.length === 0) {
-        alert("No leaderboard data loaded to export!");
+    document.getElementById("downloadExamLbBtn")?.addEventListener("click", () => {
+      if (!currentLbData.length || !window.XLSX) {
+        alert("Load leaderboard scores first before exporting.");
         return;
       }
-      const worksheet = XLSX.utils.json_to_sheet(currentLbData);
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Leaderboard");
-      XLSX.writeFile(workbook, "HackerRank_Leaderboard.xlsx");
+      const ws = XLSX.utils.json_to_sheet(currentLbData);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Leaderboard");
+      XLSX.writeFile(wb, "contest-leaderboard.xlsx");
     });
   </script>
 </body>
