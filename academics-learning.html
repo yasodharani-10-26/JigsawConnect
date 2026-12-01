@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JigsawConnect | Academic Learning Intelligencea</title>
+<title>JigsawConnect | Academic Learning Intelligence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
@@ -20,7 +20,7 @@
 body{background:radial-gradient(circle at 10% 0%,rgba(59,130,246,.13),transparent 30%),radial-gradient(circle at 90% 10%,rgba(157,78,221,.12),transparent 30%),var(--bg);color:var(--text);min-height:100vh;line-height:1.55}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:linear-gradient(rgba(0,242,254,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,242,254,.025) 1px,transparent 1px);background-size:48px 48px}
 a{text-decoration:none;color:inherit}
-button,input,textarea{font:inherit}
+button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 header{position:sticky;top:0;z-index:50;background:rgba(3,7,18,.82);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:1.3rem}.brand span{color:var(--cyan)}
@@ -39,25 +39,42 @@ main{max-width:1220px;margin:26px auto;padding:0 18px 90px}
 .identity{display:flex;align-items:center;gap:15px}.avatar{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:1.5rem;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 0 30px rgba(59,130,246,.25)}
 .identity small{color:var(--muted);font-family:'JetBrains Mono'}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat{background:var(--panel2);border:1px solid var(--border);border-radius:17px;padding:17px}.stat b{display:block;font:800 1.5rem 'Space Grotesk';margin-top:4px}.stat span{font-size:.72rem;color:var(--muted)}.green{color:var(--green)}.cyan{color:var(--cyan)}.amber{color:var(--amber)}.purple{color:#d8b4fe}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-title h2{font:800 1.2rem 'Space Grotesk'}.section-title p{color:var(--muted);font-size:.8rem}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.section-title h2{font:800 1.2rem 'Space Grotesk'}.section-title p{color:var(--muted);font-size:.8rem}
 .tabs{display:none}.tabs.active{display:block;animation:fade .3s ease}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .progress-wrap{margin-top:15px}.bar{height:9px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));transition:width .5s}
 .skill-row{margin:13px 0}.skill-top{display:flex;justify-content:space-between;font-size:.78rem;margin-bottom:6px}.skill-top span:last-child{color:var(--cyan);font-family:'JetBrains Mono'}
 .mission{border:1px solid rgba(0,242,254,.18);background:linear-gradient(135deg,rgba(0,242,254,.07),rgba(157,78,221,.07));border-radius:18px;padding:18px}.mission h3{margin-bottom:6px}.mission p{color:var(--sub);font-size:.82rem}.mission-meta{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.tag{font:700 .68rem 'JetBrains Mono';padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--sub)}
 .btn{border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff;padding:9px 14px;border-radius:10px;font-weight:700;font-size:.78rem;transition:.2s}.btn:hover{transform:translateY(-1px);border-color:var(--cyan);background:rgba(0,242,254,.1)}.btn.primary{border:none;background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 8px 25px rgba(59,130,246,.2)}
+.btn.sm{padding:6px 11px;font-size:.72rem}
 .choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.choice{padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.03);color:var(--sub);text-align:left}.choice:hover{border-color:var(--cyan);color:#fff}.choice.correct{border-color:var(--green);background:rgba(16,185,129,.13);color:#a7f3d0}.choice.wrong{border-color:var(--red);background:rgba(244,63,94,.12);color:#fecdd3}
 .meter{height:145px;display:flex;align-items:end;gap:8px;padding-top:20px}.daybar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}.daybar i{display:block;width:100%;max-width:35px;border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,var(--cyan),var(--purple));min-height:5px}.daybar small{font-size:.62rem;color:var(--muted)}
-.heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:14px}.heat{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.04)}.heat.l1{background:rgba(0,242,254,.22)}.heat.l2{background:rgba(0,242,254,.45)}.heat.l3{background:rgba(0,242,254,.7)}.heat.l4{background:var(--cyan)}
+.heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:14px}.heat{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.04)}.heat.l1{background:rgba(0,242,254,.22)}.heat.l2{background:rgba(0,255,254,.45)}.heat.l3{background:rgba(0,242,254,.7)}.heat.l4{background:var(--cyan)}
 .node-map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.node{border:1px solid var(--border);border-radius:14px;padding:12px;background:rgba(255,255,255,.025);position:relative}.node strong{font-size:.78rem}.node small{display:block;color:var(--muted);margin-top:5px;font-size:.67rem}.node.done{border-color:rgba(16,185,129,.45)}.node.current{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,242,254,.12)}.node.locked{opacity:.55}
 .mistake{padding:13px;border-left:3px solid var(--red);background:rgba(244,63,94,.06);border-radius:10px;margin:9px 0}.mistake b{font-size:.78rem}.mistake small{display:block;color:var(--muted);font-size:.7rem;margin-top:3px}
 input,select,textarea{width:100%;background:rgba(2,6,18,.8);border:1px solid var(--border);color:#fff;border-radius:11px;padding:10px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,242,254,.12)}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:9px;margin-top:10px;flex-wrap:wrap}
 .timer{text-align:center}.clock{font:800 3rem 'Space Grotesk';margin:10px 0;color:#fff}.timer-ring{width:190px;height:190px;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--cyan) var(--deg,0deg),rgba(255,255,255,.06) 0);position:relative}.timer-ring:after{content:"";position:absolute;inset:10px;border-radius:50%;background:#07101f}.timer-inner{position:relative;z-index:1}
-.search{max-width:330px}.course-card{border:1px solid var(--border);border-radius:16px;padding:16px;background:rgba(255,255,255,.025)}.course-card h3{font-size:.9rem}.course-card p{color:var(--muted);font-size:.72rem;margin:6px 0 12px}
+.course-card{border:1px solid var(--border);border-radius:16px;padding:16px;background:rgba(255,255,255,.025)}.course-card h3{font-size:.9rem}.course-card p{color:var(--muted);font-size:.72rem;margin:6px 0 12px}
+
+/* Semester & PYQ Styles */
+.filter-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.subject-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.subject-card{border:1px solid var(--border);border-radius:16px;padding:16px;background:rgba(255,255,255,.025);transition:.2s;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.subject-card:hover,.subject-card.selected{border-color:var(--cyan);background:rgba(0,242,254,.06)}
+.subject-code{font-family:'JetBrains Mono';font-size:.68rem;color:var(--cyan);font-weight:700}
+.subject-units{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.pyq-card{border:1px solid var(--border);border-radius:16px;padding:18px;background:rgba(255,255,255,.025);margin-bottom:12px}
+.pyq-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pyq-q{font-weight:700;font-size:.9rem;color:#fff;margin-bottom:10px}
+.pyq-ans{display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.28);color:#d1fae5;font-size:.8rem}
+.pyq-ans.open{display:block;animation:fade .25s ease}
+.pyq-ans b{color:var(--green);display:block;font-size:.72rem;font-family:'JetBrains Mono';margin-bottom:4px}
+.pyq-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
 .toast{position:fixed;right:20px;bottom:20px;z-index:100;transform:translateY(120px);opacity:0;background:#08101f;border:1px solid var(--cyan);box-shadow:0 10px 35px rgba(0,0,0,.4);padding:13px 16px;border-radius:12px;transition:.3s;font-size:.8rem}.toast.show{transform:none;opacity:1}
-@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}.node-map{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){header{padding:12px 15px}nav{top:61px}.stats,.grid3,.choice-grid,.form-row{grid-template-columns:1fr}.node-map{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.card{padding:18px}}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.subject-grid,.filter-bar{grid-template-columns:1fr 1fr}.node-map{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){header{padding:12px 15px}nav{top:61px}.stats,.grid3,.subject-grid,.filter-bar,.choice-grid,.form-row{grid-template-columns:1fr}.node-map{grid-template-columns:1fr}.hero h1{font-size:1.7rem}.card{padding:18px}}
 </style>
 </head>
 
@@ -77,6 +94,7 @@ input,select,textarea{width:100%;background:rgba(2,6,18,.8);border:1px solid var
   <button class="nav-btn" onclick="showTab('map',this)">🗺️ Skill Map</button>
   <button class="nav-btn" onclick="showTab('mistakes',this)">🧠 Mistake Memory</button>
   <button class="nav-btn" onclick="showTab('focus',this)">⏱️ Focus Lab</button>
+  <button class="nav-btn" onclick="showTab('semesters',this)">📚 Semesters & PYQs</button>
   <a class="nav-btn" href="student-dashboard.html">📊 Dashboard</a>
   <a class="nav-btn" href="quiz.html">⚡ Quiz</a>
   <a class="nav-btn" href="codehub.html">💻 CodeHub</a>
@@ -201,6 +219,67 @@ input,select,textarea{width:100%;background:rgba(2,6,18,.8);border:1px solid var
         <button class="btn primary" style="margin-top:10px" onclick="saveFocusIntent()">Save Focus Intent</button>
         <div id="focusStatus" style="color:var(--muted);font-size:.75rem;margin-top:10px"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- NEW TAB: SEMESTERS & PREVIOUS YEAR QUESTION PAPERS WITH SHORT ANSWERS -->
+  <section id="semesters" class="tabs">
+    <div class="section-title">
+      <div>
+        <h2>📚 Branch Semester Subjects & Previous Year Papers</h2>
+        <p>Select your branch and semester to explore subjects, PYQs, and crisp short answers for exam prep.</p>
+      </div>
+      <button class="btn" onclick="revealAllPyqs()">👁️ Toggle All Short Answers</button>
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <div class="filter-bar">
+        <div>
+          <label class="eyebrow" style="display:block;margin-bottom:5px">BRANCH</label>
+          <select id="branchSelect" onchange="onBranchOrSemChange()">
+            <option value="CSE">CSE (Computer Science)</option>
+            <option value="ECE">ECE (Electronics & Comm.)</option>
+            <option value="EEE">EEE (Electrical & Electronics)</option>
+            <option value="MECH">MECH (Mechanical Engg.)</option>
+          </select>
+        </div>
+        <div>
+          <label class="eyebrow" style="display:block;margin-bottom:5px">SEMESTER</label>
+          <select id="semSelect" onchange="onBranchOrSemChange()">
+            <option value="Sem 3">Semester 3</option>
+            <option value="Sem 4">Semester 4</option>
+            <option value="Sem 5">Semester 5</option>
+            <option value="Sem 6">Semester 6</option>
+          </select>
+        </div>
+        <div>
+          <label class="eyebrow" style="display:block;margin-bottom:5px">SUBJECT FILTER</label>
+          <select id="subjectFilterSelect" onchange="renderPyqs()">
+            <option value="ALL">All Subjects in Sem</option>
+          </select>
+        </div>
+        <div>
+          <label class="eyebrow" style="display:block;margin-bottom:5px">SEARCH PYQ / TOPIC</label>
+          <input type="text" id="pyqSearch" oninput="renderPyqs()" placeholder="e.g. deadlock, op-amp, 8085...">
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:6px">
+        <h2 id="semHeading">CSE · Semester 3 Subjects</h2>
+        <span class="tag" id="semBadge">CORE SYLLABUS</span>
+      </div>
+      <div class="subject-grid" id="subjectCards"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <div>
+          <h2 id="pyqHeading">Previous Year Questions & Short Answers</h2>
+          <p id="pyqSubheading">Click "Short Answer" on any question to revise key exam points.</p>
+        </div>
+        <span class="tag" id="pyqCountTag">0 QUESTIONS</span>
+      </div>
+      <div id="pyqList"></div>
     </div>
   </section>
 </main>
@@ -328,7 +407,7 @@ function saveMistake(topic,q,answer){
 }
 function renderMistakes(){
   const m=getMistakes();document.getElementById('mistakeCount').textContent=m.length+' STORED';
-  document.getElementById('mistakeList').innerHTML=m.length?m.map(x=>`<div class="mistake"><b>${x.topic}</b><small>${x.q}</small><small>Correct concept: ${x.answer} • ${x.date}</small></div>`).join(''):'<p style="color:var(--muted);font-size:.8rem">No mistakes stored yet. Wrong answers from Adaptive Missions will appear here.</p>';
+  document.getElementById('mistakeList').innerHTML=m.length?m.map(x=>`<div class="mistake"><b>${x.topic}</b><small>${x.q}</small><small>Correct concept: ${x.answer} • ${x.date}</small></div>`).join(''):'<p style="color:var(--muted);font-size:.8rem">No mistakes stored yet. Wrong answers from Adaptive Missions or PYQs will appear here.</p>';
 }
 function clearMistakes(){localStorage.removeItem('jigsaw_mistake_memory');renderMistakes();toast('Mistake memory cleared.')}
 renderMistakes();
@@ -362,6 +441,352 @@ if(savedFocus){document.getElementById('focusTopic').value=savedFocus.topic||'Da
 let streak=Number(localStorage.getItem('jigsaw_streak')||6);
 document.getElementById('streak').textContent=streak+' days';
 document.getElementById('missionsDone').textContent=localStorage.getItem('jigsaw_missions_done')||8;
+
+/* =========================================================================
+   SEMESTER SUBJECTS & PREVIOUS YEAR QUESTION PAPERS (DIFFERENT BRANCHES)
+   ========================================================================= */
+const syllabusData = {
+  CSE: {
+    'Sem 3': {
+      subjects: [
+        { code:'CS301', name:'Data Structures', credits:4, units:['Arrays & Linked Lists','Stacks & Queues','Trees & BST','Graphs & Hashing'] },
+        { code:'CS302', name:'Digital Logic & Computer Organization', credits:4, units:['Boolean Algebra','Combinational & Sequential','CPU & Pipelining','Memory & Cache'] },
+        { code:'CS303', name:'Discrete Mathematics', credits:3, units:['Logic & Proofs','Set Theory & Relations','Combinatorics','Graph Theory'] }
+      ],
+      pyqs: [
+        { id:'cse3-1', subject:'Data Structures', year:'2024 End-Sem', marks:'2M', q:'Why is a circular queue preferred over a linear queue implemented with a fixed array?', ans:'A circular queue reuses empty front slots created by dequeue operations, preventing false overflow when the rear pointer reaches the array end.' },
+        { id:'cse3-2', subject:'Data Structures', year:'2023 Supply', marks:'5M', q:'State the worst-case time complexity of searching in a Binary Search Tree vs. a balanced AVL tree.', ans:'Unbalanced BST search takes O(n) in the worst case (skewed tree), whereas a height-balanced AVL tree guarantees O(log n) search time.' },
+        { id:'cse3-3', subject:'Digital Logic & Computer Organization', year:'2024 End-Sem', marks:'2M', q:'What is cache hit ratio and why does locality of reference make cache memory effective?', ans:'Cache hit ratio is the fraction of memory accesses found in cache. Temporal and spatial locality ensure recently or nearby referenced data is reused soon.' },
+        { id:'cse3-4', subject:'Discrete Mathematics', year:'2025 Mid-Sem', marks:'2M', q:'Define a tautology and give one logical example.', ans:'A tautology is a compound proposition that is always true for every truth assignment of its variables, e.g., P ∨ ¬P.' }
+      ]
+    },
+    'Sem 4': {
+      subjects: [
+        { code:'CS401', name:'Design & Analysis of Algorithms', credits:4, units:['Asymptotic Analysis','Divide & Conquer','Greedy & DP','Backtracking & NP'] },
+        { code:'CS402', name:'Database Management Systems', credits:4, units:['ER & Relational Model','SQL & Relational Algebra','Normalization (1NF–BCNF)','Transactions & ACID'] },
+        { code:'CS403', name:'Operating Systems', credits:4, units:['Process & CPU Scheduling','Deadlocks','Memory & Paging','File Systems & I/O'] }
+      ],
+      pyqs: [
+        { id:'cse4-1', subject:'Design & Analysis of Algorithms', year:'2024 End-Sem', marks:'5M', q:'Differentiate between Dynamic Programming and Greedy algorithms in 3 key points.', ans:'DP evaluates overlapping subproblems with memoization/tabulation for global optimality; Greedy makes locally optimal choices without revisiting prior decisions and works only when greedy-choice property holds.' },
+        { id:'cse4-2', subject:'Database Management Systems', year:'2025 End-Sem', marks:'2M', q:'What is Boyce-Codd Normal Form (BCNF)?', ans:'A relation is in BCNF if it is in 3NF and for every non-trivial functional dependency X → Y, X is a superkey.' },
+        { id:'cse4-3', subject:'Operating Systems', year:'2024 End-Sem', marks:'2M', q:'List the four Coffman conditions required for a deadlock to occur.', ans:'1) Mutual exclusion, 2) Hold and wait, 3) No preemption, and 4) Circular wait must hold simultaneously.' }
+      ]
+    },
+    'Sem 5': {
+      subjects: [
+        { code:'CS501', name:'Computer Networks', credits:4, units:['OSI & TCP/IP Models','Data Link & MAC','Routing & IPv4/IPv6','TCP/UDP & Application'] },
+        { code:'CS502', name:'Compiler Design', credits:3, units:['Lexical Analysis','Syntax & Parsing','Semantic Analysis','Code Generation & Opt.'] },
+        { code:'CS503', name:'Software Engineering', credits:3, units:['SDLC & Agile','Requirements & UML','Testing Strategies','Maintenance & DevOps'] }
+      ],
+      pyqs: [
+        { id:'cse5-1', subject:'Computer Networks', year:'2024 End-Sem', marks:'2M', q:'How does TCP provide reliable data transfer compared to UDP?', ans:'TCP uses sequence numbers, acknowledgements (ACKs), checksums, retransmission timeouts, and flow/congestion control; UDP is connectionless and best-effort.' },
+        { id:'cse5-2', subject:'Compiler Design', year:'2023 End-Sem', marks:'2M', q:'What is left recursion in a grammar and why must it be eliminated for top-down parsers?', ans:'Left recursion occurs when a non-terminal derives itself as its leftmost symbol (A → Aα); it causes infinite recursion in top-down recursive descent parsers.' }
+      ]
+    },
+    'Sem 6': {
+      subjects: [
+        { code:'CS601', name:'Machine Learning', credits:4, units:['Regression & Classification','Decision Trees & SVM','Neural Networks','Clustering & Evaluation'] },
+        { code:'CS602', name:'Cloud Computing', credits:3, units:['Virtualization & Hypervisors','IaaS, PaaS, SaaS','Containers & Serverless','Cloud Security & Scaling'] },
+        { code:'CS603', name:'Web & Distributed Systems', credits:3, units:['REST & Microservices','Consensus & Replication','Caching & Load Balancing','CAP Theorem'] }
+      ],
+      pyqs: [
+        { id:'cse6-1', subject:'Machine Learning', year:'2025 End-Sem', marks:'2M', q:'What is overfitting and name two ways to prevent it?', ans:'Overfitting happens when a model memorizes training noise and generalizes poorly. Prevent it using regularization (L1/L2), dropout, cross-validation, or more training data.' },
+        { id:'cse6-2', subject:'Web & Distributed Systems', year:'2024 End-Sem', marks:'2M', q:'State the CAP theorem in distributed data stores.', ans:'A distributed data store can simultaneously guarantee at most two of three properties: Consistency, Availability, and Partition tolerance.' }
+      ]
+    }
+  },
+
+  ECE: {
+    'Sem 3': {
+      subjects: [
+        { code:'EC301', name:'Electronic Devices & Circuits', credits:4, units:['PN Junction & Diodes','BJT & FET Biasing','Small-Signal Amplifiers','Frequency Response'] },
+        { code:'EC302', name:'Signals & Systems', credits:4, units:['Continuous & Discrete Signals','LTI Systems & Convolution','Fourier & Laplace','Z-Transform & Sampling'] },
+        { code:'EC303', name:'Network Theory', credits:3, units:['Mesh & Nodal Analysis','Thevenin & Norton','Transient Analysis','Two-Port Networks'] }
+      ],
+      pyqs: [
+        { id:'ece3-1', subject:'Electronic Devices & Circuits', year:'2024 End-Sem', marks:'2M', q:'What is the purpose of a bypass capacitor across the emitter resistor in a CE amplifier?', ans:'It shorts AC signals to ground so emitter degeneration does not reduce AC voltage gain, while keeping DC bias stabilization intact.' },
+        { id:'ece3-2', subject:'Signals & Systems', year:'2024 End-Sem', marks:'2M', q:'State the Nyquist-Shannon sampling theorem.', ans:'To reconstruct a bandlimited signal of maximum frequency fm without aliasing, the sampling rate fs must satisfy fs ≥ 2fm.' },
+        { id:'ece3-3', subject:'Network Theory', year:'2023 Supply', marks:'2M', q:'When is maximum power transferred from a source to a load?', ans:'Maximum power transfers when the load impedance ZL equals the complex conjugate of the source Thevenin impedance (ZL = Zth*).' }
+      ]
+    },
+    'Sem 4': {
+      subjects: [
+        { code:'EC401', name:'Analog & Digital Communications', credits:4, units:['AM, FM & PM','Pulse Modulation & PCM','Digital Modulation (ASK/PSK/FSK)','Noise & Information Theory'] },
+        { code:'EC402', name:'Linear Integrated Circuits', credits:3, units:['Op-Amp Parameters','Linear & Non-Linear Op-Amp Ckts','Active Filters & Oscillators','PLL & 555 Timer'] },
+        { code:'EC403', name:'Microprocessors & Microcontrollers', credits:4, units:['8085 / 8086 Architecture','Assembly & Addressing','8051 Microcontroller','Interrupts & Peripherals'] }
+      ],
+      pyqs: [
+        { id:'ece4-1', subject:'Linear Integrated Circuits', year:'2024 End-Sem', marks:'2M', q:'What is virtual ground in an ideal operational amplifier?', ans:'Because open-loop gain is infinite and differential input voltage approaches zero for finite output, the inverting input tracks the non-inverting input (0 V when grounded).' },
+        { id:'ece4-2', subject:'Microprocessors & Microcontrollers', year:'2025 Mid-Sem', marks:'2M', q:'Differentiate between Von Neumann and Harvard architectures.', ans:'Von Neumann uses a single shared memory/bus for instructions and data; Harvard uses separate memory spaces and buses for instructions and data, enabling parallel fetches.' }
+      ]
+    },
+    'Sem 5': {
+      subjects: [
+        { code:'EC501', name:'Digital Signal Processing', credits:4, units:['DFT & FFT Algorithms','IIR Filter Design','FIR Filter Design','Multirate DSP'] },
+        { code:'EC502', name:'VLSI Design', credits:3, units:['MOS Transistor Theory','CMOS Logic & Layout','Stick Diagrams & Timing','Testing & Low Power'] },
+        { code:'EC503', name:'Control Systems', credits:3, units:['Transfer Functions & Block Diagrams','Time & Frequency Response','Root Locus & Nyquist','State-Space Analysis'] }
+      ],
+      pyqs: [
+        { id:'ece5-1', subject:'Digital Signal Processing', year:'2024 End-Sem', marks:'2M', q:'How does Radix-2 FFT reduce computational complexity compared to direct DFT?', ans:'Direct N-point DFT takes O(N²) complex multiplications, whereas Radix-2 FFT exploits symmetry and periodicity to reduce it to O((N/2) log2 N).' },
+        { id:'ece5-2', subject:'Control Systems', year:'2024 End-Sem', marks:'2M', q:'What does the Routh-Hurwitz stability criterion determine?', ans:'It determines the number of closed-loop poles in the right half of the s-plane (instability) from the characteristic polynomial coefficients without solving for roots.' }
+      ]
+    },
+    'Sem 6': {
+      subjects: [
+        { code:'EC601', name:'Antennas & Wave Propagation', credits:3, units:['Radiation Basics & Dipole','Antenna Arrays','Microstrip & Aperture','Sky, Ground & Space Wave'] },
+        { code:'EC602', name:'Embedded Systems & IoT', credits:3, units:['ARM Cortex & RTOS','Serial Protocols (I2C, SPI, UART)','Sensors & Actuators','MQTT & Edge Nodes'] },
+        { code:'EC603', name:'Optical & Wireless Comm.', credits:3, units:['Fiber Modes & Attenuation','LEDs & Photodiodes','Cellular & MIMO Concepts','Link Budget'] }
+      ],
+      pyqs: [
+        { id:'ece6-1', subject:'Embedded Systems & IoT', year:'2025 End-Sem', marks:'2M', q:'Compare I2C and SPI communication protocols in one short point.', ans:'I2C uses 2 wires (SDA, SCL) with addressing for multi-slave buses; SPI uses separate chip-select lines with MOSI/MISO for faster full-duplex transfers.' }
+      ]
+    }
+  },
+
+  EEE: {
+    'Sem 3': {
+      subjects: [
+        { code:'EE301', name:'Electrical Circuit Analysis', credits:4, units:['AC Phasors & Resonance','Network Theorems','Coupled Circuits','Three-Phase Systems'] },
+        { code:'EE302', name:'DC Machines & Transformers', credits:4, units:['DC Generators & Motors','Speed Control & Braking','Single-Phase Transformers','Three-Phase Transformer Conn.'] },
+        { code:'EE303', name:'Electromagnetic Fields', credits:3, units:['Electrostatics & Gauss Law','Magnetostatics & Ampere Law','Faraday Law & Inductance','Maxwell Equations'] }
+      ],
+      pyqs: [
+        { id:'eee3-1', subject:'DC Machines & Transformers', year:'2024 End-Sem', marks:'2M', q:'Why is a transformer rating expressed in kVA rather than kW?', ans:'Core loss depends on voltage and iron/frequency, while copper loss depends on current; total loss depends on apparent power (kVA) independent of load power factor.' },
+        { id:'eee3-2', subject:'Electrical Circuit Analysis', year:'2023 End-Sem', marks:'2M', q:'Define quality factor (Q-factor) of a series RLC resonant circuit.', ans:'Q-factor is the ratio of reactive power stored in the inductor or capacitor to average power dissipated in the resistor at resonance (ω0L/R).' }
+      ]
+    },
+    'Sem 4': {
+      subjects: [
+        { code:'EE401', name:'AC Machines (Induction & Sync.)', credits:4, units:['Rotating Magnetic Field','Induction Motor Torque-Slip','Synchronous Generators','Synchronous Motors & V-Curves'] },
+        { code:'EE402', name:'Power Systems – I', credits:4, units:['Generation & Tariff','Transmission Line Parameters','Mechanical Design & Sag','Insulators & Cables'] },
+        { code:'EE403', name:'Measurements & Instrumentation', credits:3, units:['Errors & Calibration','PMMC, MI & Wattmeters','AC/DC Bridges','CRO & Transducers'] }
+      ],
+      pyqs: [
+        { id:'eee4-1', subject:'AC Machines (Induction & Sync.)', year:'2024 End-Sem', marks:'2M', q:'What is slip in a three-phase induction motor and why can rotor speed never equal synchronous speed?', ans:'Slip s = (Ns − Nr)/Ns. If Nr = Ns, there is no relative motion between stator flux and rotor bars, so no induced EMF or torque is produced.' },
+        { id:'eee4-2', subject:'Power Systems – I', year:'2025 Mid-Sem', marks:'2M', q:'Why is transposition of transmission lines performed?', ans:'Transposition balances phase inductances and capacitances across all three phases, reducing voltage unbalance and interference with nearby communication lines.' }
+      ]
+    },
+    'Sem 5': {
+      subjects: [
+        { code:'EE501', name:'Power Electronics', credits:4, units:['SCR, MOSFET & IGBT','Controlled Rectifiers','DC-DC Converters (Buck/Boost)','Inverters & PWM'] },
+        { code:'EE502', name:'Power Systems – II', credits:3, units:['Load Flow Analysis','Symmetrical & Unsymmetrical Faults','Power System Stability','FACTS & HVDC'] },
+        { code:'EE503', name:'Control Systems', credits:3, units:['Modeling & Block Reduction','Time Domain Analysis','Root Locus & Bode Plots','PID Controllers'] }
+      ],
+      pyqs: [
+        { id:'eee5-1', subject:'Power Electronics', year:'2024 End-Sem', marks:'2M', q:'What is freewheeling diode and why is it used in inductive loads?', ans:'Connected across an inductive load, it provides a safe discharge path for stored inductor current when the switch turns off, preventing high voltage spikes.' }
+      ]
+    },
+    'Sem 6': {
+      subjects: [
+        { code:'EE601', name:'Switchgear & Protection', credits:3, units:['Circuit Breakers & Arc Quenching','Overcurrent & Differential Relays','Distance & Busbar Protection','Earthing & Surge Arresters'] },
+        { code:'EE602', name:'Electric Drives & EV Systems', credits:3, units:['4-Quadrant Drive Basics','DC & Induction Motor Drives','EV Powertrain & Battery BMS','Regenerative Braking'] },
+        { code:'EE603', name:'Renewable & Smart Grids', credits:3, units:['Solar PV & Wind Turbines','Microgrids & Inverters','Smart Metering & AMI','Grid Integration'] }
+      ],
+      pyqs: [
+        { id:'eee6-1', subject:'Switchgear & Protection', year:'2025 End-Sem', marks:'2M', q:'What is restrike voltage and recovery voltage in a circuit breaker?', ans:'Recovery voltage is the power-frequency voltage appearing across breaker contacts after arc extinction; restrike voltage is the transient voltage across contacts immediately after current zero.' }
+      ]
+    }
+  },
+
+  MECH: {
+    'Sem 3': {
+      subjects: [
+        { code:'ME301', name:'Engineering Thermodynamics', credits:4, units:['Zeroth & First Law','Second Law & Entropy','Availability & Exergy','Vapor & Gas Power Cycles'] },
+        { code:'ME302', name:'Mechanics of Solids', credits:4, units:['Stress, Strain & Hooke Law','Shear Force & Bending Moment','Torsion of Shafts','Deflection of Beams'] },
+        { code:'ME303', name:'Manufacturing Processes', credits:3, units:['Casting & Pattern Making','Metal Forming & Forging','Welding & Joining','Sheet Metal Operations'] }
+      ],
+      pyqs: [
+        { id:'mech3-1', subject:'Engineering Thermodynamics', year:'2024 End-Sem', marks:'2M', q:'State the Kelvin-Planck statement of the Second Law of Thermodynamics.', ans:'It is impossible for any device operating on a cycle to receive heat from a single thermal reservoir and produce a net amount of work.' },
+        { id:'mech3-2', subject:'Mechanics of Solids', year:'2024 End-Sem', marks:'2M', q:'What is Poisson ratio and what is its typical range for engineering metals?', ans:'Poisson ratio (ν) is the negative ratio of lateral strain to longitudinal strain; for most engineering metals it lies between 0.25 and 0.35.' }
+      ]
+    },
+    'Sem 4': {
+      subjects: [
+        { code:'ME401', name:'Fluid Mechanics & Hydraulic Mach.', credits:4, units:['Fluid Properties & Statics','Bernoulli & Continuity','Boundary Layer & Pipe Flow','Turbines & Centrifugal Pumps'] },
+        { code:'ME402', name:'Kinematics of Machinery', credits:3, units:['Links, Pairs & Degrees of Freedom','Velocity & Acceleration Analysis','Cams & Followers','Gears & Gear Trains'] },
+        { code:'ME403', name:'Metallurgy & Material Science', credits:3, units:['Crystal Structures & Defects','Phase Diagrams & Fe-C','Heat Treatment','Non-Ferrous & Composites'] }
+      ],
+      pyqs: [
+        { id:'mech4-1', subject:'Fluid Mechanics & Hydraulic Mach.', year:'2024 End-Sem', marks:'2M', q:'What does the Reynolds number indicate in pipe flow?', ans:'Reynolds number is the ratio of inertial forces to viscous forces; Re < 2000 indicates laminar flow and Re > 4000 indicates turbulent flow in pipes.' },
+        { id:'mech4-2', subject:'Kinematics of Machinery', year:'2023 Supply', marks:'2M', q:'What is a kinematic inversion?', ans:'Obtaining different mechanisms from a kinematic chain by fixing different links as the stationary frame.' }
+      ]
+    },
+    'Sem 5': {
+      subjects: [
+        { code:'ME501', name:'Dynamics of Machinery', credits:4, units:['Static & Dynamic Force Analysis','Flywheels & Turning Moment','Governors','Balancing & Vibrations'] },
+        { code:'ME502', name:'Design of Machine Elements', credits:4, units:['Static & Fatigue Failure','Riveted & Welded Joints','Shafts, Keys & Couplings','Springs & Bearings'] },
+        { code:'ME503', name:'Heat Transfer', credits:3, units:['1D/2D Conduction & Fins','Forced & Free Convection','Boiling & Condensation','Radiation & Heat Exchangers'] }
+      ],
+      pyqs: [
+        { id:'mech5-1', subject:'Heat Transfer', year:'2024 End-Sem', marks:'2M', q:'Define fin efficiency in heat transfer.', ans:'Fin efficiency is the ratio of actual heat transferred by the fin to the ideal heat that would be transferred if the entire fin surface were at its base temperature.' }
+      ]
+    },
+    'Sem 6': {
+      subjects: [
+        { code:'ME601', name:'IC Engines & Gas Turbines', credits:3, units:['Otto, Diesel & Dual Cycles','Combustion & Fuel Injection','Lubrication & Cooling','Brayton Cycle & Jet Propulsion'] },
+        { code:'ME602', name:'CAD / CAM & Automation', credits:3, units:['Geometric Modeling & Curves','CNC & G/M Codes','Group Technology & CAPP','Robotics & PLC Basics'] },
+        { code:'ME603', name:'Industrial Engg. & Operations', credits:3, units:['Work Study & Time Study','Inventory Control (EOQ)','PERT / CPM Scheduling','Quality Control & Six Sigma'] }
+      ],
+      pyqs: [
+        { id:'mech6-1', subject:'IC Engines & Gas Turbines', year:'2025 End-Sem', marks:'2M', q:'Why do diesel engines generally have a higher compression ratio than petrol engines?', ans:'Diesel engines compress only air and rely on high temperature from compression to auto-ignite injected fuel without knocking, whereas spark-ignition petrol engines are knock-limited.' }
+      ]
+    }
+  }
+};
+
+let selectedSubjectFilter = 'ALL';
+const seenPyqAnswers = new Set(JSON.parse(localStorage.getItem('jigsaw_seen_pyqs') || '[]'));
+const openPyqAnswers = new Set();
+
+function getCurrentSemBlock(){
+  const branch = document.getElementById('branchSelect').value;
+  const sem = document.getElementById('semSelect').value;
+  return { branch, sem, data: syllabusData[branch][sem] };
+}
+
+function onBranchOrSemChange(){
+  selectedSubjectFilter = 'ALL';
+  openPyqAnswers.clear();
+  const { branch, sem, data } = getCurrentSemBlock();
+  const subSelect = document.getElementById('subjectFilterSelect');
+  subSelect.innerHTML = `<option value="ALL">All Subjects in ${sem}</option>` +
+    data.subjects.map(s => `<option value="${s.name}">${s.code} · ${s.name}</option>`).join('');
+  document.getElementById('semHeading').textContent = `${branch} · ${sem} Subjects`;
+  document.getElementById('semBadge').textContent = `${data.subjects.length} CORE SUBJECTS`;
+  renderSubjects();
+  renderPyqs();
+}
+
+function selectSubjectCard(subjName){
+  selectedSubjectFilter = (selectedSubjectFilter === subjName) ? 'ALL' : subjName;
+  document.getElementById('subjectFilterSelect').value = selectedSubjectFilter;
+  renderSubjects();
+  renderPyqs();
+}
+
+function renderSubjects(){
+  const { data } = getCurrentSemBlock();
+  document.getElementById('subjectCards').innerHTML = data.subjects.map(s => {
+    const isSel = selectedSubjectFilter === s.name;
+    return `
+      <div class="subject-card ${isSel ? 'selected' : ''}" onclick="selectSubjectCard('${s.name.replace(/'/g,"\\'")}')">
+        <div>
+          <div class="subject-code">${s.code} · ${s.credits} CREDITS</div>
+          <h3 style="margin-top:4px;font-size:.95rem">${s.name}</h3>
+          <div class="subject-units">
+            ${s.units.map(u => `<span class="tag">${u}</span>`).join('')}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+          <small style="color:var(--muted);font-size:.7rem">${isSel ? 'Showing PYQs for this subject' : 'Click to filter PYQs'}</small>
+          <span class="tag" style="color:var(--cyan)">${isSel ? 'ACTIVE' : 'FILTER'}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function togglePyqAnswer(pyqId){
+  const ansEl = document.getElementById('ans-' + pyqId);
+  const btnEl = document.getElementById('btn-' + pyqId);
+  if(!ansEl) return;
+  const willOpen = !ansEl.classList.contains('open');
+  ansEl.classList.toggle('open', willOpen);
+  if(btnEl) btnEl.textContent = willOpen ? '🙈 Hide Short Answer' : '💡 Short Answer';
+
+  if(willOpen){
+    openPyqAnswers.add(pyqId);
+    if(!seenPyqAnswers.has(pyqId)){
+      seenPyqAnswers.add(pyqId);
+      localStorage.setItem('jigsaw_seen_pyqs', JSON.stringify([...seenPyqAnswers]));
+      addXP(5);
+      toast('+5 XP • Short answer reviewed');
+    }
+  }else{
+    openPyqAnswers.delete(pyqId);
+  }
+}
+
+function revealAllPyqs(){
+  const cards = document.querySelectorAll('.pyq-ans');
+  if(!cards.length) return;
+  const anyClosed = [...cards].some(el => !el.classList.contains('open'));
+  cards.forEach(el => {
+    el.classList.toggle('open', anyClosed);
+    const id = el.id.replace('ans-', '');
+    const btn = document.getElementById('btn-' + id);
+    if(btn) btn.textContent = anyClosed ? '🙈 Hide Short Answer' : '💡 Short Answer';
+    if(anyClosed){
+      openPyqAnswers.add(id);
+      if(!seenPyqAnswers.has(id)){
+        seenPyqAnswers.add(id);
+      }
+    }else{
+      openPyqAnswers.delete(id);
+    }
+  });
+  if(anyClosed){
+    localStorage.setItem('jigsaw_seen_pyqs', JSON.stringify([...seenPyqAnswers]));
+    toast('All visible short answers expanded');
+  }
+}
+
+function savePyqToMistakes(subject, q, ans){
+  saveMistake(subject + ' (PYQ)', q, ans);
+  toast('Saved PYQ to Mistake Memory for revision');
+}
+
+function renderPyqs(){
+  selectedSubjectFilter = document.getElementById('subjectFilterSelect').value;
+  const query = document.getElementById('pyqSearch').value.trim().toLowerCase();
+  const { branch, sem, data } = getCurrentSemBlock();
+
+  const filtered = data.pyqs.filter(item => {
+    const matchSub = selectedSubjectFilter === 'ALL' || item.subject === selectedSubjectFilter;
+    const matchText = !query ||
+      item.q.toLowerCase().includes(query) ||
+      item.ans.toLowerCase().includes(query) ||
+      item.subject.toLowerCase().includes(query) ||
+      item.year.toLowerCase().includes(query);
+    return matchSub && matchText;
+  });
+
+  document.getElementById('pyqHeading').textContent = `${branch} · ${sem} Previous Year Questions`;
+  document.getElementById('pyqCountTag').textContent = `${filtered.length} ${filtered.length === 1 ? 'QUESTION' : 'QUESTIONS'}`;
+
+  if(!filtered.length){
+    document.getElementById('pyqList').innerHTML = `<p style="color:var(--muted);font-size:.82rem">No PYQs match your current filter. Try clearing the search or switching subjects.</p>`;
+    return;
+  }
+
+  document.getElementById('pyqList').innerHTML = filtered.map(item => {
+    const isOpen = openPyqAnswers.has(item.id);
+    const isReviewed = seenPyqAnswers.has(item.id);
+    return `
+      <div class="pyq-card">
+        <div class="pyq-top">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+            <span class="tag" style="color:var(--cyan)">${item.subject}</span>
+            <span class="tag">${item.year}</span>
+            <span class="tag" style="color:var(--amber)">${item.marks}</span>
+          </div>
+          ${isReviewed ? '<span class="tag" style="color:var(--green)">✓ REVIEWED</span>' : ''}
+        </div>
+        <div class="pyq-q">${item.q}</div>
+        <div class="pyq-actions">
+          <button class="btn sm primary" id="btn-${item.id}" onclick="togglePyqAnswer('${item.id}')">${isOpen ? '🙈 Hide Short Answer' : '💡 Short Answer'}</button>
+          <button class="btn sm" onclick="savePyqToMistakes('${item.subject.replace(/'/g,"\\'")}','${item.q.replace(/'/g,"\\'")}','${item.ans.replace(/'/g,"\\'")}')">📌 Save to Mistake Memory</button>
+        </div>
+        <div class="pyq-ans ${isOpen ? 'open' : ''}" id="ans-${item.id}">
+          <b>SHORT ANSWER</b>
+          ${item.ans}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+onBranchOrSemChange();
 
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'){
