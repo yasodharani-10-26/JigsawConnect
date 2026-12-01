@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
   
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     :root {
@@ -373,6 +374,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .prob-badge {
@@ -380,6 +383,17 @@
       border: 1px solid rgba(244, 63, 94, 0.3);
       color: var(--rose);
       font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .pdf-badge {
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #d8b4fe;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 8px;
@@ -404,6 +418,7 @@
       color: var(--text-sub);
       font-size: 13px;
       line-height: 1.55;
+      white-space: pre-line;
     }
 
     .key-points {
@@ -561,6 +576,7 @@
       font-size: 13px;
       color: #cbd5e1;
       line-height: 1.5;
+      white-space: pre-line;
     }
 
     .form-row {
@@ -589,6 +605,39 @@
 
     .form-input:focus {
       border-color: var(--cyan);
+    }
+
+    .file-drop-box {
+      border: 1.5px dashed rgba(6, 182, 212, 0.4);
+      background: rgba(10, 15, 28, 0.65);
+      border-radius: 14px;
+      padding: 14px;
+      color: var(--text-sub);
+      font-size: 12.5px;
+    }
+
+    .file-status {
+      margin-top: 8px;
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 3000;
+      background: #131f3a;
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+      max-width: 380px;
     }
 
     @media (max-width: 900px) {
@@ -657,7 +706,7 @@
         <button class="tag-btn" data-category="lab">💻 Lab Code & Viva Q&A</button>
       </div>
 
-      <button class="btn-create" id="openUploadBtn">✨ Upload Class Notes</button>
+      <button class="btn-create" id="openUploadBtn">✨ Upload Notes / PDF</button>
     </section>
 
     <section class="resource-deck" id="deckContainer"></section>
@@ -670,8 +719,9 @@
         <button class="btn-close" id="closeStudyModal">&times;</button>
       </div>
       <div class="flash-takeaways" id="modalTakeaways"></div>
-      <div style="display: flex; justify-content: flex-end; gap: 10px;">
-        <button class="btn-study-action" id="modalDownloadBtn">⬇ Download Offline PDF</button>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
+        <button class="btn-study-action" id="modalOpenPdfBtn" style="display: none;">📄 Open Uploaded PDF</button>
+        <button class="btn-study-action" id="modalDownloadBtn">⬇ Download Notes (.txt)</button>
         <button class="btn-study-action primary" id="modalFinishBtn">✓ Finish Review & Claim +50 XP</button>
       </div>
     </div>
@@ -680,7 +730,7 @@
   <div class="modal-backdrop" id="uploadModal">
     <div class="modal-frame">
       <div class="modal-header">
-        <h2>✨ Share High-Yield Notes (+100 XP)</h2>
+        <h2>✨ Share High-Yield Notes or PDF (+100 XP)</h2>
         <button class="btn-close" id="closeUploadModal">&times;</button>
       </div>
       <form id="uploadNotesForm">
@@ -698,24 +748,38 @@
           </select>
         </div>
         <div class="form-row">
+          <label>Upload PDF / Notes File (Optional — .pdf, .txt, .md)</label>
+          <div class="file-drop-box">
+            <input type="file" id="newFileInput" accept=".pdf,.txt,.md,application/pdf,text/plain" style="color: #fff; width: 100%;">
+            <div class="file-status" id="fileStatusText">No file selected (you can write notes below or attach a PDF).</div>
+          </div>
+        </div>
+        <div class="form-row">
           <label>Key Exam Takeaway (Core Formula or Trick)</label>
           <input type="text" class="form-input" id="newKeyPoint" placeholder="e.g. Master Subnet mask calculation in 10 seconds" required>
         </div>
         <div class="form-row">
-          <label>Summary Notes</label>
-          <textarea class="form-input" id="newSummary" style="height: 90px; resize: none;" placeholder="Explain the high-yield shortcuts and exam traps..." required></textarea>
+          <label>Summary Notes (Auto-fills if you upload a PDF, or type your own)</label>
+          <textarea class="form-input" id="newSummary" style="height: 110px; resize: vertical;" placeholder="Explain the high-yield shortcuts, code snippets, and exam traps..." required></textarea>
         </div>
         <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
           <button type="button" class="btn-study-action" id="cancelUploadBtn">Cancel</button>
-          <button type="submit" class="btn-create">Publish & Earn XP</button>
+          <button type="submit" class="btn-create" id="submitUploadBtn">Publish & Save</button>
         </div>
       </form>
     </div>
   </div>
 
+  <div class="toast-banner" id="toastBanner"></div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-database.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-database.js";
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
 
     const firebaseConfig = {
       apiKey: "AIzaSyCaCkliRZk8HmNtOsJpoA084YhNY7MeMWM",
@@ -729,6 +793,18 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+
+    const toastBanner = document.getElementById("toastBanner");
+    let toastTimer = null;
+    function showToast(msg, isWarn = false) {
+      toastBanner.innerText = msg;
+      toastBanner.style.borderColor = isWarn ? "rgba(245, 158, 11, 0.6)" : "rgba(16, 185, 129, 0.5)";
+      toastBanner.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBanner.style.display = "none";
+      }, 4200);
+    }
 
     let userXP = parseInt(localStorage.getItem('student_xp') || '1450', 10);
     document.getElementById('xpCount').innerText = userXP.toLocaleString();
@@ -835,10 +911,14 @@
     function renderCards() {
       const q = filterInput.value.toLowerCase().trim();
       const keys = Object.keys(allResources);
-      
+
       const filtered = keys.filter(k => {
         const item = allResources[k];
-        const matchText = (item.title || "").toLowerCase().includes(q) || (item.summary || "").toLowerCase().includes(q);
+        if (!item) return false;
+        const matchText =
+          (item.title || "").toLowerCase().includes(q) ||
+          (item.summary || "").toLowerCase().includes(q) ||
+          (item.fileName || "").toLowerCase().includes(q);
         const matchCat = (activeCategory === 'all' || item.category === activeCategory);
         return matchText && matchCat;
       });
@@ -846,7 +926,7 @@
       deckContainer.innerHTML = "";
 
       if (filtered.length === 0) {
-        deckContainer.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: var(--text-sub); border: 1px dashed var(--border); border-radius: 20px;">No high-yield notes matched your query. Click "Upload Class Notes" to share one!</div>`;
+        deckContainer.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: var(--text-sub); border: 1px dashed var(--border); border-radius: 20px;">No high-yield notes matched your query. Click "Upload Notes / PDF" to share one!</div>`;
         return;
       }
 
@@ -856,11 +936,17 @@
         card.className = 'study-card';
 
         const pointsHTML = (item.points || []).map(p => `<div class="point-item"><span>⚡</span> ${p}</div>`).join('');
+        const fileBadge = item.fileName
+          ? `<span class="pdf-badge">📎 ${item.fileName}</span>`
+          : "";
 
         card.innerHTML = `
           <div>
             <div class="card-top">
-              <span class="prob-badge">🎯 ${item.examProb || 'High Yield'}</span>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="prob-badge">🎯 ${item.examProb || 'High Yield'}</span>
+                ${fileBadge}
+              </div>
               <span class="time-badge">⏱ ${item.time || '3 Mins'}</span>
             </div>
             <div class="card-mid" style="margin-top: 12px;">
@@ -898,6 +984,7 @@
     filterInput.addEventListener('input', renderCards);
 
     let activeModalItem = null;
+    const modalOpenPdfBtn = document.getElementById('modalOpenPdfBtn');
 
     function openStudyModal(key) {
       const item = allResources[key];
@@ -907,7 +994,12 @@
       document.getElementById('modalSheetTitle').innerText = item.title;
       const takeaways = document.getElementById('modalTakeaways');
 
+      const fileInfoBlock = item.fileName
+        ? `<div class="takeaway-card"><h4>📎 Attached File</h4><p>${item.fileName}</p></div>`
+        : "";
+
       takeaways.innerHTML = `
+        ${fileInfoBlock}
         <div class="takeaway-card">
           <h4>💡 Core Concept Overview</h4>
           <p>${item.summary}</p>
@@ -918,8 +1010,26 @@
         </div>
       `;
 
+      if (item.fileDataUrl && item.fileType === "application/pdf") {
+        modalOpenPdfBtn.style.display = "inline-block";
+      } else {
+        modalOpenPdfBtn.style.display = "none";
+      }
+
       document.getElementById('studyModal').classList.add('open');
     }
+
+    modalOpenPdfBtn.addEventListener('click', () => {
+      if (!activeModalItem || !activeModalItem.fileDataUrl) return;
+      const win = window.open();
+      if (win) {
+        win.document.write(
+          `<iframe src="${activeModalItem.fileDataUrl}" style="width:100%;height:100vh;border:none;"></iframe>`
+        );
+      } else {
+        showToast("Pop-up blocked — use Download Notes (.txt) or re-upload PDF.", true);
+      }
+    });
 
     document.getElementById('closeStudyModal').addEventListener('click', () => {
       document.getElementById('studyModal').classList.remove('open');
@@ -946,18 +1056,112 @@
     });
 
     const uploadModal = document.getElementById('uploadModal');
+    const newFileInput = document.getElementById('newFileInput');
+    const fileStatusText = document.getElementById('fileStatusText');
+    const newSummaryInput = document.getElementById('newSummary');
+    const newTitleInput = document.getElementById('newTitle');
+
+    let selectedFileMeta = {
+      fileName: "",
+      fileType: "",
+      fileDataUrl: "",
+      extractedText: ""
+    };
+
+    async function extractPdfText(file) {
+      if (!window.pdfjsLib) return "";
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let text = "";
+      const maxPages = Math.min(pdf.numPages, 10);
+      for (let i = 1; i <= maxPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        const pageStr = content.items.map(item => item.str).join(" ");
+        text += `\n--- Page ${i} ---\n${pageStr}`;
+      }
+      return text.trim().slice(0, 4000);
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsText(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsText(file);
+      });
+    }
+
+    newFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        selectedFileMeta = { fileName: "", fileType: "", fileDataUrl: "", extractedText: "" };
+        fileStatusText.innerText = "No file selected (you can write notes below or attach a PDF).";
+        return;
+      }
+
+      fileStatusText.innerText = `Reading ${file.name}...`;
+      const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+
+      try {
+        let extracted = "";
+        let dataUrl = "";
+
+        if (isPdf) {
+          extracted = await extractPdfText(file);
+          if (file.size <= 1.8 * 1024 * 1024) {
+            dataUrl = await readFileAsDataUrl(file);
+          }
+        } else {
+          extracted = (await readFileAsText(file)).slice(0, 4000);
+        }
+
+        selectedFileMeta = {
+          fileName: file.name,
+          fileType: file.type || (isPdf ? "application/pdf" : "text/plain"),
+          fileDataUrl: dataUrl,
+          extractedText: extracted
+        };
+
+        if (!newTitleInput.value.trim()) {
+          newTitleInput.value = file.name.replace(/\.(pdf|txt|md)$/i, "");
+        }
+
+        if (extracted && !newSummaryInput.value.trim()) {
+          newSummaryInput.value = extracted.slice(0, 900);
+        }
+
+        fileStatusText.innerText = `Attached: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      } catch (err) {
+        fileStatusText.innerText = `Attached ${file.name} (could not auto-parse text, enter summary manually).`;
+      }
+    });
+
     document.getElementById('openUploadBtn').addEventListener('click', () => uploadModal.classList.add('open'));
     document.getElementById('closeUploadModal').addEventListener('click', () => uploadModal.classList.remove('open'));
     document.getElementById('cancelUploadBtn').addEventListener('click', () => uploadModal.classList.remove('open'));
 
     document.getElementById('uploadNotesForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const title = document.getElementById('newTitle').value.trim();
+      const title = newTitleInput.value.trim();
       const category = document.getElementById('newCategory').value;
       const keyPoint = document.getElementById('newKeyPoint').value.trim();
-      const summary = document.getElementById('newSummary').value.trim();
+      const summary = newSummaryInput.value.trim();
 
       const newKey = "note_" + Date.now();
+      const fullContent = selectedFileMeta.extractedText
+        ? `${summary}\n\n--- Extracted File Content (${selectedFileMeta.fileName}) ---\n${selectedFileMeta.extractedText}`
+        : summary;
+
       const payload = {
         title,
         category,
@@ -966,30 +1170,47 @@
         xp: "+50 XP",
         points: [keyPoint],
         summary,
-        downloadText: `${title}\n\nKey Takeaway: ${keyPoint}\n\nSummary:\n${summary}`
+        fileName: selectedFileMeta.fileName || "",
+        fileType: selectedFileMeta.fileType || "",
+        fileDataUrl: selectedFileMeta.fileDataUrl || "",
+        downloadText: `${title}\n${selectedFileMeta.fileName ? `File: ${selectedFileMeta.fileName}\n` : ""}Key Takeaway: ${keyPoint}\n\nNotes:\n${fullContent}`
       };
+
+      allResources[newKey] = payload;
+      renderCards();
 
       try {
         await set(ref(db, `resources/${newKey}`), payload);
-        uploadModal.classList.remove('open');
-        document.getElementById('uploadNotesForm').reset();
-        addXP(100);
+        showToast("Saved to Firebase! Notes will stay synced when reopened.");
       } catch (err) {
-        allResources[newKey] = payload;
-        renderCards();
-        uploadModal.classList.remove('open');
-        addXP(100);
+        console.error("Firebase write failed:", err);
+        showToast(
+          "Saved locally for this session, but Firebase blocked saving. Check Firebase Realtime Database Rules.",
+          true
+        );
       }
+
+      uploadModal.classList.remove('open');
+      document.getElementById('uploadNotesForm').reset();
+      selectedFileMeta = { fileName: "", fileType: "", fileDataUrl: "", extractedText: "" };
+      fileStatusText.innerText = "No file selected (you can write notes below or attach a PDF).";
+      addXP(100);
     });
 
     onValue(ref(db, "resources"), (snapshot) => {
       if (snapshot.exists()) {
-        allResources = snapshot.val();
+        const dbData = snapshot.val() || {};
+        allResources = { ...allResources, ...dbData };
       } else {
-        set(ref(db, "resources"), seedVault);
-        allResources = seedVault;
+        set(ref(db, "resources"), seedVault).catch(() => {});
+        allResources = { ...seedVault, ...allResources };
       }
       renderCards();
+    }, (error) => {
+      console.error("Firebase read error:", error);
+      allResources = { ...seedVault, ...allResources };
+      renderCards();
+      showToast("Couldn't connect to Firebase DB. Showing local/seed notes.", true);
     });
   </script>
 </body>
