@@ -5,15 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard – StudyConnect</title>
 
-  <!-- SheetJS Library for Excel Download -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <!-- PDF.js Library for PDF Parsing -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 
   <style>
-    /* =========================
-        ROOT & THEME VARIABLES
-    ========================== */
     :root {
       --bg: #090d16;
       --card: #131c2e;
@@ -24,13 +19,13 @@
       --accent: #06b6d4;
       --accent-glow: rgba(6, 182, 212, 0.15);
       --danger: #ef4444;
+      --success: #10b981;
       --border: rgba(255, 255, 255, 0.05);
       --radius-lg: 16px;
       --radius-md: 12px;
       --shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
       font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
-      
-      /* AI Quiz Generator Specific Variables */
+
       --q-surface: #ffffff;
       --q-text: #0f172a;
       --q-muted: #64748b;
@@ -55,9 +50,6 @@
         radial-gradient(circle at 90% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 40%);
     }
 
-    /* =========================
-        NAVBAR
-    ========================== */
     .navbar {
       position: fixed;
       top: 0;
@@ -118,9 +110,6 @@
       color: #fff !important;
     }
 
-    /* =========================
-        HEADER
-    ========================== */
     .page-header {
       padding: 140px 20px 40px;
       text-align: center;
@@ -143,18 +132,12 @@
       font-weight: 500;
     }
 
-    /* =========================
-        MAIN LAYOUT SETUP
-    ========================== */
     .main-content {
       padding: 20px 40px 60px;
       max-width: 1400px;
       margin: auto;
     }
 
-    /* =========================
-        STAT CARDS
-    ========================== */
     .admin-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -217,10 +200,8 @@
     .stat-card:nth-child(1) .stat-icon { color: var(--primary); background: rgba(79, 70, 229, 0.1); }
     .stat-card:nth-child(2) .stat-icon { color: var(--accent); background: rgba(6, 182, 212, 0.1); }
     .stat-card:nth-child(3) .stat-icon { color: #eab308; background: rgba(234, 179, 8, 0.1); }
+    .stat-card:nth-child(4) .stat-icon { color: var(--success); background: rgba(16, 185, 129, 0.1); }
 
-    /* =========================
-        PANELS & UTILITIES
-    ========================== */
     .dashboard-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -230,6 +211,9 @@
 
     @media (max-width: 1024px) {
       .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
         grid-template-columns: 1fr;
       }
     }
@@ -254,7 +238,6 @@
       gap: 10px;
     }
 
-    /* FORMS & INPUTS */
     .admin-upload-form {
       display: flex;
       flex-direction: column;
@@ -297,7 +280,6 @@
       box-shadow: 0 0 0 4px var(--accent-glow);
     }
 
-    /* BUTTON SYSTEM */
     .btn {
       padding: 12px 24px;
       border: none;
@@ -323,13 +305,23 @@
       box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
     }
 
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: white;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
     .btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
       transform: none !important;
     }
 
-    /* AI QUIZ GENERATOR STYLE */
     .quiz-gen-card {
       background: var(--q-surface) !important;
       color: var(--q-text) !important;
@@ -338,11 +330,11 @@
       box-shadow: var(--shadow);
       border: 1px solid var(--q-border);
     }
-    
+
     .quiz-gen-card h2 { color: var(--q-text); font-size: 22px; font-weight: 800; margin-bottom: 6px; }
     .quiz-gen-card p.subtitle { color: var(--q-muted); font-size: 13px; margin-bottom: 20px; line-height: 1.4; }
     .quiz-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--q-border); margin-bottom: 16px; }
-    
+
     .quiz-tab-btn {
       background: transparent; border: none; padding: 8px 12px; font-size: 12px; font-weight: 600; color: var(--q-muted); cursor: pointer; position: relative;
     }
@@ -350,27 +342,33 @@
     .quiz-tab-btn.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--q-primary); }
     .quiz-tab-content { display: none; margin-bottom: 16px; }
     .quiz-tab-content.active { display: block; }
-    
+
     .quiz-textarea, .quiz-input {
       width: 100%; padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--q-border); background: #fff; color: var(--q-text); font-size: 13px;
     }
     .quiz-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
     .quiz-gen-card select, .quiz-gen-card label { color: var(--q-text) !important; }
-    
+
     .quiz-gen-card select { background: #fff !important; border: 1px solid var(--q-border) !important; padding: 8px 10px !important; }
     .quiz-toggle-container { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    
+
     .quiz-btn-blue {
       background: linear-gradient(135deg, #2563eb, #1d4ed8) !important; color: white !important; width: 100%; padding: 12px; font-weight: 700;
     }
 
     .footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; font-weight: 500; border-top: 1px solid var(--border); margin-top: 40px; }
 
-    /* HACKERRANK EXAM TABLE */
     .admin-lb-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
     .admin-lb-table th, .admin-lb-table td { padding: 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
     .admin-lb-table th { color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
     .admin-only-tag { font-size: 11px; font-weight: 700; color: #eab308; background: rgba(234,179,8,0.1); border: 1px solid rgba(234,179,8,0.2); padding: 3px 10px; border-radius: 20px; margin-left: 8px; }
+
+    .status-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
   </style>
 </head>
 
@@ -380,6 +378,7 @@
     <a href="index.html" class="logo">📚 Study<span>Connect</span></a>
     <div class="nav-links">
       <a href="admin-dashboard.html" class="active">Dashboard</a>
+      <a href="resources.html">Resources</a>
       <a href="leaderboard.html">Leaderboard</a>
       <a href="quiz.html">Quizzes</a>
       <a href="index.html" class="logout-btn">Logout</a>
@@ -388,7 +387,7 @@
 
   <header class="page-header">
     <h1>Admin Command Center</h1>
-    <p>Calibrate system metrics, synchronize functional rosters, and manage adaptive evaluation structures.</p>
+    <p>Calibrate system metrics, publish seminars & study materials to `resources.html`, and generate quizzes.</p>
   </header>
 
   <main class="main-content">
@@ -415,7 +414,64 @@
           <div class="stat-label">Scores Sync Node</div>
         </div>
       </div>
+      <div class="stat-card">
+        <div class="stat-icon">📂</div>
+        <div class="stat-info">
+          <div class="stat-value" id="resourcesCount">0</div>
+          <div class="stat-label">Vault Resources</div>
+        </div>
+      </div>
     </div>
+
+    <!-- SEMINARS & ANY-FILE RESOURCE UPLOAD PANEL (PUSHES TO resources.html) -->
+    <section class="admin-panel" style="margin-bottom: 30px; border-left: 4px solid var(--success);">
+      <h2 class="admin-section-title">🎤 Upload Seminars & Study Resources (Any File Type → `resources.html`)</h2>
+      <p style="margin-bottom: 18px; font-size: 13px; color: #94a3b8; line-height: 1.55;">
+        Upload seminar decks, PDFs, PPTs, docs, code sheets, images, or any file. Published items appear directly in <strong>resources.html</strong> for students.
+      </p>
+
+      <form id="adminResourceUploadForm" class="admin-upload-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Seminar / Resource Title</label>
+            <input type="text" id="resTitle" placeholder="e.g. Cloud & Microservices Seminar Deck" required>
+          </div>
+          <div class="form-group">
+            <label>Category (Appears in `resources.html` Filters)</label>
+            <select id="resCategory" required>
+              <option value="seminar">🎤 Seminar & Workshop</option>
+              <option value="placement">🏆 Placement Crackers</option>
+              <option value="semester">📝 Semester One-Shots</option>
+              <option value="formulas">📐 Formulas & Mnemonics</option>
+              <option value="lab">💻 Lab Code & Viva Q&A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Speaker / Author / Exam Tag</label>
+            <input type="text" id="resTag" placeholder="e.g. Guest Seminar • High Yield" required>
+          </div>
+          <div class="form-group">
+            <label>Attach Any File (.pdf, .ppt, .pptx, .doc, .docx, .txt, .zip, image, etc.)</label>
+            <input type="file" id="resAnyFileInput" accept="*/*">
+            <div id="resFileStatus" class="status-note">No file selected yet.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Key Highlights / Notes / Seminar Summary</label>
+          <textarea id="resSummary" rows="3" placeholder="Add seminar takeaways, syllabus highlights, or notes for students..." required></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-emerald" id="publishResourceBtn">
+            <span>🚀</span> Publish Seminar / File to `resources.html`
+          </button>
+        </div>
+      </form>
+    </section>
 
     <div class="dashboard-grid">
       
@@ -595,12 +651,10 @@
     &copy; 2026 StudyConnect Command Matrix. All rights reserved.
   </footer>
 
-  <!-- MAIN SCRIPT MODULE -->
   <script type="module">
     import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-app.js";
-    import { getDatabase, ref, set, get, push, onValue, update } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-database.js";
+    import { getDatabase, ref, set, get, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.0/firebase-database.js";
 
-    // Setup pdf.js worker
     if (window.pdfjsLib) {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
     }
@@ -621,6 +675,160 @@
     let uploadedFileText = "";
     let currentLbData = [];
 
+    let adminAnyFileMeta = {
+      fileName: "",
+      fileType: "",
+      fileSizeKB: 0,
+      fileDataUrl: "",
+      extractedText: ""
+    };
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsTextAsync(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result || "");
+        reader.onerror = reject;
+        reader.readAsText(file);
+      });
+    }
+
+    async function extractPdfTextFromFile(file) {
+      if (!window.pdfjsLib) return "";
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let fullText = "";
+      const maxPages = Math.min(pdf.numPages, 12);
+      for (let i = 1; i <= maxPages; i++) {
+        const page = await pdf.getPage(i);
+        const textContent = await page.getTextContent();
+        fullText += `\n--- Page ${i} ---\n` + textContent.items.map(item => item.str).join(" ");
+      }
+      return fullText.trim().slice(0, 4500);
+    }
+
+    // Admin Any-File Seminar & Resource Upload Handler
+    const resAnyFileInput = document.getElementById("resAnyFileInput");
+    const resFileStatus = document.getElementById("resFileStatus");
+
+    resAnyFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        adminAnyFileMeta = { fileName: "", fileType: "", fileSizeKB: 0, fileDataUrl: "", extractedText: "" };
+        resFileStatus.textContent = "No file selected yet.";
+        return;
+      }
+
+      const sizeKB = Math.round(file.size / 1024);
+      resFileStatus.style.color = "#38bdf8";
+      resFileStatus.textContent = `Processing ${file.name} (${sizeKB} KB)...`;
+
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      let extractedText = "";
+      let dataUrl = "";
+
+      try {
+        if (ext === "pdf" || file.type === "application/pdf") {
+          extractedText = await extractPdfTextFromFile(file);
+        } else if (["txt", "md", "csv", "json", "js", "py", "java", "html", "css"].includes(ext) || file.type.startsWith("text/")) {
+          extractedText = (await readFileAsTextAsync(file)).slice(0, 4500);
+        }
+
+        // Embed base64 for small/medium files (<= 1.6 MB) so students can open/download directly
+        if (file.size <= 1.6 * 1024 * 1024) {
+          dataUrl = await readFileAsDataUrl(file);
+        }
+
+        adminAnyFileMeta = {
+          fileName: file.name,
+          fileType: file.type || ext || "application/octet-stream",
+          fileSizeKB: sizeKB,
+          fileDataUrl: dataUrl,
+          extractedText
+        };
+
+        const titleInput = document.getElementById("resTitle");
+        if (!titleInput.value.trim()) {
+          titleInput.value = file.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ");
+        }
+
+        resFileStatus.style.color = "#10b981";
+        resFileStatus.textContent = `Ready: ${file.name} (${sizeKB} KB)${dataUrl ? " • Direct download/preview enabled" : " • Metadata & notes saved"}`;
+      } catch (err) {
+        console.error("Admin file read error:", err);
+        adminAnyFileMeta = {
+          fileName: file.name,
+          fileType: file.type || ext || "application/octet-stream",
+          fileSizeKB: sizeKB,
+          fileDataUrl: "",
+          extractedText: ""
+        };
+        resFileStatus.style.color = "#f59e0b";
+        resFileStatus.textContent = `Attached ${file.name} (${sizeKB} KB) with notes.`;
+      }
+    });
+
+    document.getElementById("adminResourceUploadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("publishResourceBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span>⏳</span> Publishing...`;
+
+      const title = document.getElementById("resTitle").value.trim();
+      const category = document.getElementById("resCategory").value;
+      const tag = document.getElementById("resTag").value.trim();
+      const summary = document.getElementById("resSummary").value.trim();
+
+      const key = (category === "seminar" ? "sem_" : "res_") + Date.now();
+      const combinedNotes = adminAnyFileMeta.extractedText
+        ? `${summary}\n\n--- Extracted Content (${adminAnyFileMeta.fileName}) ---\n${adminAnyFileMeta.extractedText}`
+        : summary;
+
+      const resourcePayload = {
+        title,
+        category,
+        time: adminAnyFileMeta.fileName ? `${adminAnyFileMeta.fileSizeKB || 1} KB File` : "5 Mins Read",
+        examProb: tag || "Admin Verified",
+        xp: "+50 XP",
+        points: [
+          tag || "Uploaded by Admin",
+          adminAnyFileMeta.fileName
+            ? `Attachment: ${adminAnyFileMeta.fileName}`
+            : "Curated Seminar / Study Material"
+        ],
+        summary,
+        fileName: adminAnyFileMeta.fileName || "",
+        fileType: adminAnyFileMeta.fileType || "",
+        fileDataUrl: adminAnyFileMeta.fileDataUrl || "",
+        downloadText: `${title}\nCategory: ${category}\nTag: ${tag}\n${adminAnyFileMeta.fileName ? `File: ${adminAnyFileMeta.fileName}\n` : ""}\nNotes:\n${combinedNotes}`,
+        uploadedBy: "admin",
+        createdAt: Date.now()
+      };
+
+      try {
+        await set(ref(db, `resources/${key}`), resourcePayload);
+        alert("✅ Published to `resources.html`! Students can now view, open, and download it.");
+        document.getElementById("adminResourceUploadForm").reset();
+        adminAnyFileMeta = { fileName: "", fileType: "", fileSizeKB: 0, fileDataUrl: "", extractedText: "" };
+        resFileStatus.style.color = "#94a3b8";
+        resFileStatus.textContent = "No file selected yet.";
+      } catch (err) {
+        console.error("Resource publish error:", err);
+        alert("❌ Failed to save to Firebase `resources`: " + err.message + "\nCheck Firebase Realtime Database Rules.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>🚀</span> Publish Seminar / File to \`resources.html\``;
+      }
+    });
+
     // Tab Switcher Functions
     document.getElementById('tabBtnText').addEventListener('click', (e) => switchTab(e, 'q-text'));
     document.getElementById('tabBtnFile').addEventListener('click', (e) => switchTab(e, 'q-file'));
@@ -632,7 +840,7 @@
       evt.currentTarget.classList.add('active');
     }
 
-    // Comprehensive Universal File Reader (.pdf, .doc, .docx, .ppt, .pptx, .txt, image)
+    // Quiz File Reader
     const quizFileInput = document.getElementById('quizFileObject');
     const statusMsg = document.getElementById('fileUploadStatus');
 
@@ -647,53 +855,40 @@
 
         try {
           if (ext === 'pdf') {
-            const arrayBuffer = await file.arrayBuffer();
-            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-            let fullText = "";
-            for (let i = 1; i <= pdf.numPages; i++) {
-              const page = await pdf.getPage(i);
-              const textContent = await page.getTextContent();
-              const pageText = textContent.items.map(item => item.str).join(' ');
-              fullText += pageText + "\n";
-            }
-            uploadedFileText = fullText;
-          } 
-          else if (['png', 'jpg', 'jpeg'].includes(ext)) {
+            uploadedFileText = await extractPdfTextFromFile(file);
+          } else if (['png', 'jpg', 'jpeg'].includes(ext)) {
             uploadedFileText = `[Image Content Resource: ${file.name}]`;
-          } 
-          else {
-            // Read as text for txt, doc, docx, ppt, pptx etc.
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-              uploadedFileText = evt.target.result;
-            };
-            reader.readAsText(file);
+          } else {
+            uploadedFileText = (await readFileAsTextAsync(file)).slice(0, 4500);
           }
 
           statusMsg.style.color = "#16a34a";
           statusMsg.innerText = `✅ Resource file "${file.name}" loaded successfully into active buffer.`;
-          
-          // Auto fill topic title if empty
+
           const titleInput = document.getElementById('quizTopicTitle');
           if (!titleInput.value) {
             titleInput.value = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
           }
         } catch (err) {
           console.error("File Parse Error:", err);
-          statusMsg.style.color = "var(--danger)";
+          statusMsg.style.color = "#dc2626";
           statusMsg.innerText = `⚠️ File loaded as raw resource stream (${file.name}).`;
           uploadedFileText = `[Resource File: ${file.name}]`;
         }
       });
     }
 
-    // Live Metrics Sync via WebSockets
+    // Live Metrics Sync
     onValue(ref(db, 'students'), (snap) => {
       document.getElementById('studentCount').innerText = snap.exists() ? Object.keys(snap.val()).length : "0";
     });
-    
+
     onValue(ref(db, 'quizzes'), (snap) => {
       document.getElementById('activeQuizzesCount').innerText = snap.exists() ? Object.keys(snap.val()).length : "0";
+    });
+
+    onValue(ref(db, 'resources'), (snap) => {
+      document.getElementById('resourcesCount').innerText = snap.exists() ? Object.keys(snap.val()).length : "0";
     });
 
     onValue(ref(db, 'settings/activeContestSlug'), (snap) => {
@@ -709,9 +904,9 @@
     onValue(ref(db, 'hackerrankExams'), (snap) => {
       const dropdown = document.getElementById('adminContestSelectDropdown');
       if (!dropdown) return;
-      
+
       dropdown.innerHTML = '<option value="">-- Select Mapped Active Exam Template --</option>';
-      
+
       if (snap.exists()) {
         Object.keys(snap.val()).forEach(examSlug => {
           const option = document.createElement('option');
@@ -779,15 +974,61 @@
       }
     });
 
-    // Secure Quiz Generation Engine
+    function buildFallbackQuestions(topicTitle, contextText, count, type, diff) {
+      const qNum = Math.max(1, Math.min(25, parseInt(count, 10) || 5));
+      const cleanContext = (contextText || "").replace(/\s+/g, " ").trim();
+      const snippet = cleanContext ? cleanContext.slice(0, 140) : `${topicTitle} (${diff} level)`;
+      const list = [];
+
+      for (let i = 1; i <= qNum; i++) {
+        if (type === "TF") {
+          list.push({
+            type: "TF",
+            question: `[${diff}] Statement ${i} on ${topicTitle}: Core principles apply consistently across standard scenarios (${snippet}).`,
+            options: ["True", "False"],
+            correctAnswer: "True"
+          });
+        } else if (type === "MSQ") {
+          list.push({
+            type: "MSQ",
+            question: `[${diff}] Select the valid key aspects associated with ${topicTitle} (Q${i}):`,
+            options: [
+              `Fundamental architecture & rules of ${topicTitle}`,
+              `Edge-case validation & performance trade-offs`,
+              `Unrelated legacy syntax with no effect`,
+              `Disabling error handling completely`
+            ],
+            correctAnswer: [
+              `Fundamental architecture & rules of ${topicTitle}`,
+              `Edge-case validation & performance trade-offs`
+            ]
+          });
+        } else {
+          list.push({
+            type: "MCQ",
+            question: `[${diff}] Which option best describes key concept #${i} in ${topicTitle}?`,
+            options: [
+              `Primary design & execution principle of ${topicTitle}`,
+              `Ignoring boundary conditions in all cases`,
+              `Hardcoding values without testing`,
+              `None of the above`
+            ],
+            correctAnswer: `Primary design & execution principle of ${topicTitle}`
+          });
+        }
+      }
+      return list;
+    }
+
+    // Quiz Generation Engine
     async function generateQuizWithAI(topicTitle, contextText, count, type, diff, publish) {
       const btn = document.getElementById('actionGenQuizBtn');
-      btn.innerText = "⚡ Generating Questions via AI...";
+      btn.innerText = "⚡ Generating & Saving Quiz...";
       btn.disabled = true;
 
       try {
         const fullTopicPrompt = `${topicTitle} (Difficulty Level: ${diff}, Requested Format: ${type})`;
-        const promptContext = contextText || uploadedFileText || "";
+        const promptContext = (contextText || uploadedFileText || "").slice(0, 3500);
         let questionsArray = [];
 
         try {
@@ -796,27 +1037,26 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               topic: promptContext ? `${fullTopicPrompt} - Context: ${promptContext}` : fullTopicPrompt,
-              count: parseInt(count, 10) || 5
+              count: parseInt(count, 10) || 5,
+              format: type,
+              difficulty: diff
             })
           });
 
           if (response.ok) {
-            questionsArray = await response.json();
-          } else {
-            throw new Error("Backend route unavailable");
+            const parsed = await response.json();
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              questionsArray = parsed;
+            } else if (Array.isArray(parsed?.questions) && parsed.questions.length > 0) {
+              questionsArray = parsed.questions;
+            }
           }
-        } catch (apiErr) {
-          console.warn("API route unavailable. Falling back to template generator.");
-          
-          // Template fallback structure
-          const qNum = parseInt(count, 10) || 5;
-          for (let i = 1; i <= qNum; i++) {
-            questionsArray.push({
-              question: `Sample ${type} Question ${i} regarding ${topicTitle}?`,
-              options: ["Option A", "Option B", "Option C", "Option D"],
-              correctAnswer: "Option A"
-            });
-          }
+        } catch (_apiErr) {
+          // Fallback handled right below
+        }
+
+        if (!Array.isArray(questionsArray) || questionsArray.length === 0) {
+          questionsArray = buildFallbackQuestions(topicTitle, promptContext, count, type, diff);
         }
 
         const newQuizRef = push(ref(db, "quizzes"));
@@ -831,11 +1071,16 @@
           timestamp: Date.now()
         });
 
-        alert("✅ Quiz generated & published to Firebase successfully!");
+        alert(`✅ Quiz "${topicTitle}" (${questionsArray.length} questions) created & saved to Firebase!`);
+        document.getElementById('quizTopicTitle').value = "";
+        document.getElementById('quizContextText').value = "";
+        uploadedFileText = "";
+        if (quizFileInput) quizFileInput.value = "";
+        if (statusMsg) statusMsg.innerText = "";
 
       } catch (err) {
         console.error("Quiz Generator Error:", err);
-        alert(`❌ Failed to generate quiz: ${err.message}`);
+        alert(`❌ Failed to save quiz to Firebase: ${err.message}\nCheck Firebase Realtime Database Rules for \`quizzes\`.`);
       } finally {
         btn.innerText = "⚡ Build & Publish Quiz to Firebase";
         btn.disabled = false;
@@ -862,12 +1107,12 @@
     document.getElementById('loadContestBtn').addEventListener('click', async () => {
       const inputVal = document.getElementById('hackerrankLinkInput').value.trim();
       if(!inputVal) { alert("Please input a valid HackerRank link or slug."); return; }
-      
+
       let slug = inputVal;
       if(inputVal.includes('/contests/')) {
         slug = inputVal.split('/contests/')[1].split('/')[0];
       }
-      
+
       try {
         await set(ref(db, `hackerrankExams/${slug}`), { registeredAt: Date.now(), active: true });
         await set(ref(db, `settings/activeContestSlug`), slug);
